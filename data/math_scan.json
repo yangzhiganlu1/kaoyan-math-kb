@@ -1,1 +1,4809 @@
-{"meta":{"title":"数学二 原卷与解析扫描件","note":["这里放的是原卷扫描页，没有做 LaTeX 重排，公式与图形以图为准。","现在覆盖 1987–2019（2020 除外）：真题按年 2–4 页，解析按年 3–20 页，都按原书页码顺序排列。","2020 年缺解析：那份名为「2020考研数学二答案真题解析」的册子其实是数学（三）；1987 年缺解析：那份 1987 解析册是数学（试卷I）。两处都不硬凑。","1987、1988 两年的卷子当年叫「试卷Ⅲ」，是现在数学二的前身，真题页与解析都收在这里。","逐题切分与 LaTeX 录入还没做，所以这些年份都还没进考频榜；这一页先保证「有原卷可看、有解析可对」。"]},"years":[{"year":2019,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp"],"note":"2019 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。"},{"year":2018,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"],"note":"2018 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。"},{"year":2017,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"],"note":"2017 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。"},{"year":2016,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"],"note":"2016 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。"},{"year":2015,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp"],"note":"2015 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。"},{"year":2014,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp"],"note":"2014 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。"},{"year":2013,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp","p16.webp","p17.webp","p18.webp","p19.webp","p20.webp","p21.webp","p22.webp","p23.webp"]},{"year":2012,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"]},{"year":2011,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"]},{"year":2010,"q":["p01.webp","p02.webp","p03.webp","p04.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"]},{"year":2009,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp"]},{"year":2008,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp"]},{"year":2007,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp","p16.webp","p17.webp","p18.webp"]},{"year":2006,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp"]},{"year":2005,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp","p16.webp","p17.webp","p18.webp"]},{"year":2004,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp","p16.webp","p17.webp","p18.webp","p19.webp","p20.webp","p21.webp"]},{"year":2003,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp"]},{"year":2002,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp"]},{"year":2001,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp","p16.webp"]},{"year":2000,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp"]},{"year":1999,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp"]},{"year":1998,"q":["p01.webp","p02.webp","p03.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp","p14.webp","p15.webp","p16.webp","p17.webp","p18.webp"]},{"year":1997,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"]},{"year":1996,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp","p12.webp","p13.webp"]},{"year":1995,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp"]},{"year":1994,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"]},{"year":1993,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp"]},{"year":1992,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp"]},{"year":1991,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp"]},{"year":1990,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp","p10.webp","p11.webp"]},{"year":1989,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp","p05.webp","p06.webp","p07.webp","p08.webp","p09.webp"]},{"year":1988,"q":["p01.webp","p02.webp"],"a":["p01.webp","p02.webp","p03.webp","p04.webp"]},{"year":1987,"q":["p01.webp","p02.webp"],"a":[],"note":"1987 年（试卷Ⅲ）：真题原卷 2 页；解析暂缺——现有那份 1987 解析册内页写的是「数学（试卷I）」，是数学一的卷子，跟试卷Ⅲ对不上，宁可不放。"}]}
+{
+ "meta": {
+  "title": "数学二 原卷与解析扫描件",
+  "note": [
+   "这里放的是原卷扫描页与解析册扫描页，没有做 LaTeX 重排，公式与图形以图为准；点图看大图。",
+   "真题覆盖 1987–2020（2021 年及以后在「逐题看」里，题干已按题录成 LaTeX）。2020 年原卷 4 页、解析 8 页；2020 那份解析册首页标的是「数学（二）参考答案」，确系数二，此前误判为数学三，已纠正补入。",
+   "1987、1988 两年当年叫「试卷Ⅲ」，是现在数学二的前身；1987 解析册同样是「数学（试卷Ⅲ）」，与原卷逐题对得上，已补入。",
+   "部分年份提供「按题看」：用 OCR 找到每道题的起止位置后按题裁显示，题号取自卷面；OCR 漏认题号的地方会并入相邻一题，所以只放出识别覆盖率 ≥75% 的年份，其余年份仍按整页看，不硬凑。",
+   "逐题考点还没逐题核对，所以 1987–2020 仍不进考频榜（考频榜只统计 2021–2026 六套人工核对过的题）。"
+  ]
+ },
+ "years": [
+  {
+   "year": 2020,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp"
+   ],
+   "note": "2020 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。原卷 4 页取自 1987–2023 合集第 99–102 页；解析册第 1 页标「2020 年全国硕士研究生招生考试 数学（二）参考答案」，是数二的解析，8 页全收。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 676,
+      "y1": 901,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 899,
+      "y1": 1187,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 1185,
+      "y1": 1437,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1435,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 2,
+      "y0": 153,
+      "y1": 353,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 2,
+      "y0": 351,
+      "y1": 618,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 2,
+      "y0": 616,
+      "y1": 949,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 947,
+      "y1": 1040,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 1038,
+      "y1": 1093,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 1091,
+      "y1": 1141,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 1139,
+      "y1": 1238,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 1236,
+      "y1": 1363,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 1361,
+      "y1": 1512,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 1510,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 3,
+      "y0": 156,
+      "y1": 584,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 3,
+      "y0": 582,
+      "y1": 929,
+      "more": false
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 927,
+      "y1": 1400,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 1398,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 4,
+      "y0": 151,
+      "y1": 588,
+      "more": false
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 586,
+      "y1": 977,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 975,
+      "y1": 1545,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1543,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.957
+   }
+  },
+  {
+   "year": 2019,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp"
+   ],
+   "note": "2019 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 344,
+      "y1": 456,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 454,
+      "y1": 729,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 727,
+      "y1": 841,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 839,
+      "y1": 1103,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1101,
+      "y1": 1308,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1306,
+      "y1": 1444,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1442,
+      "y1": 1732,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 1,
+      "y0": 1730,
+      "y1": 1802,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 1,
+      "y0": 1800,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 112,
+      "y1": 208,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 206,
+      "y1": 342,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 340,
+      "y1": 603,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 601,
+      "y1": 981,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 979,
+      "y1": 1349,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1347,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 21,
+      "y1": 634,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 632,
+      "y1": 1203,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1201,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 524,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 522,
+      "y1": 1138,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1136,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.913
+   }
+  },
+  {
+   "year": 2018,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "note": "2018 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 312,
+      "y1": 546,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 544,
+      "y1": 751,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 749,
+      "y1": 1010,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 1008,
+      "y1": 1274,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1272,
+      "y1": 1654,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1652,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 393,
+      "y1": 451,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 449,
+      "y1": 603,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 601,
+      "y1": 695,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 693,
+      "y1": 761,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 759,
+      "y1": 1399,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1397,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 3,
+      "y0": 22,
+      "y1": 533,
+      "more": false
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 531,
+      "y1": 953,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 951,
+      "y1": 1373,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1371,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 455,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 453,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.818
+   }
+  },
+  {
+   "year": 2017,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "note": "2017 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 392,
+      "y1": 571,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 569,
+      "y1": 1057,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 1055,
+      "y1": 1218,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1216,
+      "y1": 1377,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1375,
+      "y1": 1793,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1791,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 2,
+      "y0": 158,
+      "y1": 458,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 456,
+      "y1": 547,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 545,
+      "y1": 706,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 704,
+      "y1": 938,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 936,
+      "y1": 1137,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 1135,
+      "y1": 1544,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1542,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 3,
+      "y0": 21,
+      "y1": 487,
+      "more": false
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 485,
+      "y1": 858,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 856,
+      "y1": 1365,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1363,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 21,
+      "y1": 670,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 668,
+      "y1": 1277,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1275,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.87
+   }
+  },
+  {
+   "year": 2016,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "note": "2016 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 354,
+      "y1": 516,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 514,
+      "y1": 800,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 798,
+      "y1": 966,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 964,
+      "y1": 1244,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1242,
+      "y1": 1498,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1496,
+      "y1": 1615,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1613,
+      "y1": 1749,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1747,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 83,
+      "y1": 175,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 173,
+      "y1": 243,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 241,
+      "y1": 305,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 303,
+      "y1": 415,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 413,
+      "y1": 554,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 552,
+      "y1": 745,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 743,
+      "y1": 1090,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1088,
+      "y1": 1496,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1494,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 22,
+      "y1": 580,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 578,
+      "y1": 1189,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1187,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 606,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 604,
+      "y1": 1215,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1213,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 1.0
+   }
+  },
+  {
+   "year": 2015,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp"
+   ],
+   "note": "2015 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 350,
+      "y1": 515,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 513,
+      "y1": 813,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 811,
+      "y1": 1015,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1013,
+      "y1": 1182,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1180,
+      "y1": 1553,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1551,
+      "y1": 1793,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1791,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 182,
+      "y1": 255,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 253,
+      "y1": 320,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 318,
+      "y1": 381,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 379,
+      "y1": 486,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 484,
+      "y1": 555,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 553,
+      "y1": 742,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 740,
+      "y1": 1068,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1066,
+      "y1": 1477,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1475,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 22,
+      "y1": 625,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 623,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 540,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 538,
+      "y1": 1195,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1193,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.913
+   }
+  },
+  {
+   "year": 2014,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp"
+   ],
+   "note": "2014 年数学二（科目代码 302）：选择题 8 道、填空题 6 道、解答题 9 道，共 23 题。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 360,
+      "y1": 491,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 489,
+      "y1": 621,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 619,
+      "y1": 782,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 780,
+      "y1": 964,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 962,
+      "y1": 1133,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1131,
+      "y1": 1541,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1539,
+      "y1": 1706,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1704,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 153,
+      "y1": 222,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 220,
+      "y1": 300,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 298,
+      "y1": 374,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 372,
+      "y1": 467,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 465,
+      "y1": 655,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 653,
+      "y1": 1042,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1040,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 22,
+      "y1": 625,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 623,
+      "y1": 1217,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1215,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 577,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 575,
+      "y1": 1231,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1229,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.913
+   }
+  },
+  {
+   "year": 2013,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp",
+    "p16.webp",
+    "p17.webp",
+    "p18.webp",
+    "p19.webp",
+    "p20.webp",
+    "p21.webp",
+    "p22.webp",
+    "p23.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 535,
+      "y1": 680,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 678,
+      "y1": 906,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 904,
+      "y1": 1254,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1252,
+      "y1": 1698,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1696,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 176,
+      "y1": 303,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 301,
+      "y1": 404,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 402,
+      "y1": 479,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 477,
+      "y1": 575,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 573,
+      "y1": 766,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 764,
+      "y1": 1094,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1092,
+      "y1": 1529,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1527,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 21,
+      "y1": 633,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 631,
+      "y1": 1146,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1144,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 622,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 620,
+      "y1": 1138,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1136,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.826
+   }
+  },
+  {
+   "year": 2012,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 363,
+      "y1": 484,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 482,
+      "y1": 626,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 624,
+      "y1": 779,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 777,
+      "y1": 906,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 904,
+      "y1": 1130,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1128,
+      "y1": 1292,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1290,
+      "y1": 1529,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1527,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 85,
+      "y1": 169,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 167,
+      "y1": 253,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 251,
+      "y1": 323,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 321,
+      "y1": 395,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 393,
+      "y1": 459,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 457,
+      "y1": 643,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 641,
+      "y1": 1095,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1093,
+      "y1": 1480,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1478,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 21,
+      "y1": 625,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 623,
+      "y1": 1217,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1215,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 21,
+      "y1": 538,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 536,
+      "y1": 1192,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1190,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 1.0
+   }
+  },
+  {
+   "year": 2011,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 345,
+      "y1": 456,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 454,
+      "y1": 572,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 570,
+      "y1": 663,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 661,
+      "y1": 796,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 794,
+      "y1": 1115,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1113,
+      "y1": 1345,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1343,
+      "y1": 1594,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 1,
+      "y0": 1592,
+      "y1": 1668,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 1,
+      "y0": 1666,
+      "y1": 1722,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 1,
+      "y0": 1720,
+      "y1": 1817,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 1,
+      "y0": 1815,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 37,
+      "y1": 112,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 110,
+      "y1": 254,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 252,
+      "y1": 797,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 795,
+      "y1": 1387,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1385,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 22,
+      "y1": 529,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 527,
+      "y1": 1075,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1073,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 22,
+      "y1": 571,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 569,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.955
+   }
+  },
+  {
+   "year": 2010,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 373,
+      "y1": 482,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 480,
+      "y1": 871,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 869,
+      "y1": 1052,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1050,
+      "y1": 1231,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1229,
+      "y1": 1470,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1468,
+      "y1": 1663,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1661,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 301,
+      "y1": 366,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 364,
+      "y1": 438,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 436,
+      "y1": 486,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 484,
+      "y1": 531,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 529,
+      "y1": 627,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 625,
+      "y1": 1266,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1264,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 3,
+      "y0": 22,
+      "y1": 1442,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 1440,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 4,
+      "y0": 21,
+      "y1": 613,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 4,
+      "y0": 611,
+      "y1": 1315,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 4,
+      "y0": 1313,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.826
+   }
+  },
+  {
+   "year": 2009,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 389,
+      "y1": 499,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 497,
+      "y1": 708,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 706,
+      "y1": 855,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 853,
+      "y1": 1076,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1074,
+      "y1": 1272,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1270,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 2,
+      "y0": 616,
+      "y1": 1031,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 1029,
+      "y1": 1136,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 1134,
+      "y1": 1216,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 1214,
+      "y1": 1294,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 1292,
+      "y1": 1365,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 1363,
+      "y1": 1455,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 1453,
+      "y1": 1775,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1773,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 3,
+      "y0": 100,
+      "y1": 493,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 491,
+      "y1": 909,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 3,
+      "y0": 907,
+      "y1": 1226,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 3,
+      "y0": 1224,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.783
+   }
+  },
+  {
+   "year": 2008,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 371,
+      "y1": 460,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 458,
+      "y1": 752,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 750,
+      "y1": 1244,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1242,
+      "y1": 1556,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1554,
+      "y1": 1707,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1705,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 163,
+      "y1": 234,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 232,
+      "y1": 280,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 278,
+      "y1": 335,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 333,
+      "y1": 404,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 402,
+      "y1": 474,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 472,
+      "y1": 611,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 609,
+      "y1": 1303,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 2,
+      "y0": 1301,
+      "y1": 1486,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 2,
+      "y0": 1484,
+      "y1": 1775,
+      "more": false
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 2,
+      "y0": 1773,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 3,
+      "y0": 102,
+      "y1": 613,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 3,
+      "y0": 611,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.783
+   }
+  },
+  {
+   "year": 2007,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp",
+    "p16.webp",
+    "p17.webp",
+    "p18.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 378,
+      "y1": 1084,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 1082,
+      "y1": 1329,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 1327,
+      "y1": 1443,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 1441,
+      "y1": 1632,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1630,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 2,
+      "y0": 171,
+      "y1": 389,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 2,
+      "y0": 387,
+      "y1": 570,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 2,
+      "y0": 568,
+      "y1": 865,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 863,
+      "y1": 953,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 951,
+      "y1": 1107,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 1105,
+      "y1": 1169,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 1167,
+      "y1": 1303,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1301,
+      "y1": 1512,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1510,
+      "y1": 1767,
+      "more": false
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 2,
+      "y0": 1765,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 145,
+      "y1": 238,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 236,
+      "y1": 414,
+      "more": false
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 3,
+      "y0": 412,
+      "y1": 548,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 3,
+      "y0": 546,
+      "y1": 861,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 3,
+      "y0": 859,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.87
+   }
+  },
+  {
+   "year": 2006,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 275,
+      "y1": 374,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 372,
+      "y1": 478,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "",
+      "page": 1,
+      "y0": 476,
+      "y1": 561,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 559,
+      "y1": 636,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 634,
+      "y1": 836,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 834,
+      "y1": 976,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 974,
+      "y1": 1106,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 1,
+      "y0": 1104,
+      "y1": 1196,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 1,
+      "y0": 1194,
+      "y1": 1344,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 1,
+      "y0": 1342,
+      "y1": 1574,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 1,
+      "y0": 1572,
+      "y1": 1737,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 1,
+      "y0": 1735,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 139,
+      "y1": 443,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 441,
+      "y1": 562,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 560,
+      "y1": 681,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 679,
+      "y1": 802,
+      "more": false
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 2,
+      "y0": 800,
+      "y1": 1057,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 2,
+      "y0": 1055,
+      "y1": 1252,
+      "more": false
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 2,
+      "y0": 1250,
+      "y1": 1711,
+      "more": false
+     },
+     {
+      "no": 23,
+      "type": "",
+      "page": 2,
+      "y0": 1709,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.87
+   }
+  },
+  {
+   "year": 2005,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp",
+    "p16.webp",
+    "p17.webp",
+    "p18.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 340,
+      "y1": 612,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 610,
+      "y1": 687,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 685,
+      "y1": 735,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 733,
+      "y1": 972,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 970,
+      "y1": 1118,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1116,
+      "y1": 1364,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 1,
+      "y0": 1362,
+      "y1": 1563,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 1,
+      "y0": 1561,
+      "y1": 1802,
+      "more": false
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 1,
+      "y0": 1800,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 201,
+      "y1": 458,
+      "more": false
+     },
+     {
+      "no": 13,
+      "type": "",
+      "page": 2,
+      "y0": 456,
+      "y1": 597,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 595,
+      "y1": 961,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 959,
+      "y1": 1149,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1147,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 3,
+      "y0": 100,
+      "y1": 296,
+      "more": false
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 294,
+      "y1": 479,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 477,
+      "y1": 650,
+      "more": false
+     },
+     {
+      "no": 21,
+      "type": "",
+      "page": 3,
+      "y0": 648,
+      "y1": 780,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 3,
+      "y0": 778,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.864
+   }
+  },
+  {
+   "year": 2004,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp",
+    "p16.webp",
+    "p17.webp",
+    "p18.webp",
+    "p19.webp",
+    "p20.webp",
+    "p21.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "",
+      "page": 1,
+      "y0": 344,
+      "y1": 433,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "",
+      "page": 1,
+      "y0": 431,
+      "y1": 653,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "",
+      "page": 1,
+      "y0": 651,
+      "y1": 742,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "",
+      "page": 1,
+      "y0": 740,
+      "y1": 849,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "",
+      "page": 1,
+      "y0": 847,
+      "y1": 1094,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "",
+      "page": 1,
+      "y0": 1092,
+      "y1": 1244,
+      "more": false
+     },
+     {
+      "no": 8,
+      "type": "",
+      "page": 1,
+      "y0": 1242,
+      "y1": 1489,
+      "more": false
+     },
+     {
+      "no": 9,
+      "type": "",
+      "page": 1,
+      "y0": 1487,
+      "y1": 1638,
+      "more": false
+     },
+     {
+      "no": 10,
+      "type": "",
+      "page": 1,
+      "y0": 1636,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 11,
+      "type": "",
+      "page": 2,
+      "y0": 98,
+      "y1": 356,
+      "more": false
+     },
+     {
+      "no": 12,
+      "type": "",
+      "page": 2,
+      "y0": 354,
+      "y1": 823,
+      "more": false
+     },
+     {
+      "no": 14,
+      "type": "",
+      "page": 2,
+      "y0": 821,
+      "y1": 1148,
+      "more": false
+     },
+     {
+      "no": 15,
+      "type": "",
+      "page": 2,
+      "y0": 1146,
+      "y1": 1279,
+      "more": false
+     },
+     {
+      "no": 16,
+      "type": "",
+      "page": 2,
+      "y0": 1277,
+      "y1": 1509,
+      "more": false
+     },
+     {
+      "no": 17,
+      "type": "",
+      "page": 2,
+      "y0": 1507,
+      "y1": 1735,
+      "more": false
+     },
+     {
+      "no": 18,
+      "type": "",
+      "page": 2,
+      "y0": 1733,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 19,
+      "type": "",
+      "page": 3,
+      "y0": 262,
+      "y1": 395,
+      "more": false
+     },
+     {
+      "no": 20,
+      "type": "",
+      "page": 3,
+      "y0": 393,
+      "y1": 838,
+      "more": false
+     },
+     {
+      "no": 22,
+      "type": "",
+      "page": 3,
+      "y0": 836,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.864
+   }
+  },
+  {
+   "year": 2003,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 332,
+      "y1": 384,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 382,
+      "y1": 476,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 474,
+      "y1": 520,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 518,
+      "y1": 785,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "填空题",
+      "page": 1,
+      "y0": 783,
+      "y1": 1016,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1014,
+      "y1": 1192,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1190,
+      "y1": 1326,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1324,
+      "y1": 1482,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1480,
+      "y1": 1774,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1772,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 6,
+      "type": "选择题",
+      "page": 2,
+      "y0": 100,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.917
+   }
+  },
+  {
+   "year": 2002,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 377,
+      "y1": 482,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 480,
+      "y1": 543,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 541,
+      "y1": 623,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 621,
+      "y1": 736,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 734,
+      "y1": 918,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 916,
+      "y1": 1251,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1249,
+      "y1": 1424,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1422,
+      "y1": 1686,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1684,
+      "y1": 1966,
+      "more": true
+     }
+    ],
+    "cover": 0.9
+   }
+  },
+  {
+   "year": 2001,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp",
+    "p16.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 307,
+      "y1": 371,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 369,
+      "y1": 566,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 564,
+      "y1": 689,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 687,
+      "y1": 898,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 896,
+      "y1": 1056,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1054,
+      "y1": 1282,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1280,
+      "y1": 1555,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1553,
+      "y1": 1966,
+      "more": true
+     }
+    ],
+    "cover": 0.8
+   }
+  },
+  {
+   "year": 2000,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 346,
+      "y1": 424,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 422,
+      "y1": 584,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 582,
+      "y1": 692,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 690,
+      "y1": 961,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 959,
+      "y1": 1340,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1338,
+      "y1": 1491,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1489,
+      "y1": 1604,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1602,
+      "y1": 1966,
+      "more": true
+     }
+    ],
+    "cover": 0.8
+   }
+  },
+  {
+   "year": 1999,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp"
+   ]
+  },
+  {
+   "year": 1998,
+   "q": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp",
+    "p14.webp",
+    "p15.webp",
+    "p16.webp",
+    "p17.webp",
+    "p18.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 351,
+      "y1": 564,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 562,
+      "y1": 641,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 639,
+      "y1": 800,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 798,
+      "y1": 1073,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1071,
+      "y1": 1178,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1176,
+      "y1": 1349,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1347,
+      "y1": 1567,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1565,
+      "y1": 1966,
+      "more": true
+     }
+    ],
+    "cover": 0.8
+   }
+  },
+  {
+   "year": 1997,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 304,
+      "y1": 405,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 403,
+      "y1": 647,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 645,
+      "y1": 784,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 782,
+      "y1": 890,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 888,
+      "y1": 1087,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1085,
+      "y1": 1332,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1330,
+      "y1": 1458,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1456,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 6,
+      "type": "选择题",
+      "page": 2,
+      "y0": 448,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.818
+   }
+  },
+  {
+   "year": 1996,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp",
+    "p12.webp",
+    "p13.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 364,
+      "y1": 505,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 503,
+      "y1": 561,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 559,
+      "y1": 645,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 643,
+      "y1": 803,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 801,
+      "y1": 927,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 925,
+      "y1": 1376,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1374,
+      "y1": 1510,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1508,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 6,
+      "type": "选择题",
+      "page": 2,
+      "y0": 554,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.818
+   }
+  },
+  {
+   "year": 1995,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 402,
+      "y1": 467,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 465,
+      "y1": 533,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 531,
+      "y1": 623,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 621,
+      "y1": 692,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 690,
+      "y1": 829,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 827,
+      "y1": 1408,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1406,
+      "y1": 1545,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1543,
+      "y1": 1728,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1726,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.9
+   }
+  },
+  {
+   "year": 1994,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 421,
+      "y1": 532,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 530,
+      "y1": 918,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 916,
+      "y1": 1184,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1182,
+      "y1": 1522,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1520,
+      "y1": 1658,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1656,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.857
+   }
+  },
+  {
+   "year": 1993,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 382,
+      "y1": 456,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 454,
+      "y1": 536,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 534,
+      "y1": 711,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 709,
+      "y1": 930,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 928,
+      "y1": 1322,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1320,
+      "y1": 1665,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1663,
+      "y1": 1774,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1772,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.8
+   }
+  },
+  {
+   "year": 1992,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 483,
+      "y1": 860,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 858,
+      "y1": 1011,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1009,
+      "y1": 1282,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1280,
+      "y1": 1448,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1446,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 2,
+      "y0": 267,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.857
+   }
+  },
+  {
+   "year": 1991,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 426,
+      "y1": 582,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 580,
+      "y1": 724,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 722,
+      "y1": 887,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 885,
+      "y1": 1044,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1042,
+      "y1": 1451,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1449,
+      "y1": 1613,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1611,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 2,
+      "y0": 794,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.8
+   }
+  },
+  {
+   "year": 1990,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp",
+    "p10.webp",
+    "p11.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 401,
+      "y1": 481,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 479,
+      "y1": 649,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 647,
+      "y1": 728,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "填空题",
+      "page": 1,
+      "y0": 726,
+      "y1": 1065,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1063,
+      "y1": 1175,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1173,
+      "y1": 1324,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1322,
+      "y1": 1514,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1512,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.8
+   }
+  },
+  {
+   "year": 1989,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp",
+    "p05.webp",
+    "p06.webp",
+    "p07.webp",
+    "p08.webp",
+    "p09.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 382,
+      "y1": 529,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 527,
+      "y1": 594,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 592,
+      "y1": 753,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "填空题",
+      "page": 1,
+      "y0": 751,
+      "y1": 846,
+      "more": false
+     },
+     {
+      "no": 7,
+      "type": "填空题",
+      "page": 1,
+      "y0": 844,
+      "y1": 1459,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1457,
+      "y1": 1758,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1756,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 2,
+      "y0": 99,
+      "y1": 234,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 2,
+      "y0": 232,
+      "y1": 327,
+      "more": false
+     },
+     {
+      "no": 6,
+      "type": "选择题",
+      "page": 2,
+      "y0": 325,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.769
+   }
+  },
+  {
+   "year": 1988,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp",
+    "p04.webp"
+   ],
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 1,
+      "type": "填空题",
+      "page": 1,
+      "y0": 401,
+      "y1": 479,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 477,
+      "y1": 568,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 566,
+      "y1": 650,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 648,
+      "y1": 907,
+      "more": false
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 1,
+      "y0": 905,
+      "y1": 1128,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1126,
+      "y1": 1312,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1310,
+      "y1": 1478,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1476,
+      "y1": 1683,
+      "more": false
+     },
+     {
+      "no": 5,
+      "type": "选择题",
+      "page": 1,
+      "y0": 1681,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 1.0
+   }
+  },
+  {
+   "year": 1987,
+   "q": [
+    "p01.webp",
+    "p02.webp"
+   ],
+   "a": [
+    "p01.webp",
+    "p02.webp",
+    "p03.webp"
+   ],
+   "note": "1987 年（当年卷名「试卷Ⅲ」，是现在数学二的前身）：原卷 2 页 + 解析 3 页。解析册首页写「数学（试卷Ⅲ）」，与这份原卷的填空、计算、证明题一一对得上，并非别的卷种。",
+   "qk": {
+    "w": 1400,
+    "h": 1980,
+    "items": [
+     {
+      "no": 2,
+      "type": "填空题",
+      "page": 1,
+      "y0": 504,
+      "y1": 551,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "填空题",
+      "page": 1,
+      "y0": 549,
+      "y1": 610,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "填空题",
+      "page": 1,
+      "y0": 608,
+      "y1": 1966,
+      "more": true
+     },
+     {
+      "no": 1,
+      "type": "选择题",
+      "page": 2,
+      "y0": 367,
+      "y1": 506,
+      "more": false
+     },
+     {
+      "no": 2,
+      "type": "选择题",
+      "page": 2,
+      "y0": 504,
+      "y1": 656,
+      "more": false
+     },
+     {
+      "no": 3,
+      "type": "选择题",
+      "page": 2,
+      "y0": 654,
+      "y1": 832,
+      "more": false
+     },
+     {
+      "no": 4,
+      "type": "选择题",
+      "page": 2,
+      "y0": 830,
+      "y1": 1966,
+      "more": false
+     }
+    ],
+    "cover": 0.875
+   }
+  }
+ ]
+}

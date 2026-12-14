@@ -4,8 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>考研知识库 · 数学二 / 408</title>
-    <script type="module" crossorigin src="/kaoyan-math-kb/assets/index-BiDRTcV_.js"></script>
-    <link rel="stylesheet" crossorigin href="/kaoyan-math-kb/assets/index-C_-W7XW7.css">
+    <script>
+      // 首屏就定好主题，避免暗色用户看到一瞬白屏
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('kaoyan-kb:v1') || '{}')
+          var t = s.theme === 'dark' ? 'dark' : 'light'
+          document.documentElement.dataset.theme = t
+          document.documentElement.style.colorScheme = t
+          document.documentElement.style.background = t === 'dark' ? '#16181a' : '#faf9f6'
+        } catch (e) {}
+      })()
+    </script>
+    <script type="module" crossorigin src="/kaoyan-math-kb/assets/index-CQdkpaIz.js"></script>
+    <link rel="stylesheet" crossorigin href="/kaoyan-math-kb/assets/index-CKhOUTPB.css">
   </head>
   <body>
     <div id="root"></div>

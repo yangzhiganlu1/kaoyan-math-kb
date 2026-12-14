@@ -1,1 +1,539 @@
-{"meta":{"source":"408 算法大题暴力解 · 2009–2026 真题（做题本最TOP）","questionCount":18,"moduleCount":28,"years":[2009,2026]},"modules":[{"id":"A1","name":"Swap：交换两个元素","desc":"","code":"void Swap(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}"},{"id":"A2","name":"SelectSort：简单选择排序（升序）","desc":"","code":"void SelectSort(int A[], int n) {\n    int i, j, min;\n    for (i = 0; i < n - 1; i++) {\n        min = i;          /* 在A[i..n-1] 中找最小 */\n        for (j = i + 1; j < n; j++)\n            if (A[j] < A[min]) min = j;\n        if (min != i) Swap(&A[i], &A[min]);\n    }\n}"},{"id":"A3","name":"QuickSort：快速排序（含Partition 划分）","desc":"","code":"int Partition(int A[], int low, int high) {\n    int pivot = A[low];          /* 第一个元素作枢轴 */\n    while (low < high) {\n        while (low < high && A[high] >= pivot) high--;\n        A[low] = A[high];          /* 比枢轴小的移到左边 */\n        while (low < high && A[low] <= pivot) low++;\n        A[high] = A[low];          /* 比枢轴大的移到右边 */\n    }\n    A[low] = pivot;\n    return low;          /* 枢轴最终位置 */\n}\n\nvoid QuickSort(int A[], int low, int high) {\n    if (low < high) {\n        int p = Partition(A, low, high);\n        QuickSort(A, low, p - 1);\n        QuickSort(A, p + 1, high);\n    }\n}"},{"id":"A4","name":"Reverse：逆置区间","desc":"","code":"void Reverse(int A[], int from, int to) {\n    while (from < to) {\n        Swap(&A[from], &A[to]);\n        from++; to--;\n    }\n}"},{"id":"A5","name":"Merge：两个升序数组归并到C","desc":"","code":"void Merge(int A[], int n, int B[], int m, int C[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < n && j < m)          /* 取两者中较小的 */\n        C[k++] = (A[i] <= B[j]) ? A[i++] : B[j++];\n    while (i < n) C[k++] = A[i++];        /* 剩余部分直接接上 */\n    while (j < m) C[k++] = B[j++];\n}"},{"id":"A6","name":"Count：统计x 出现的次数","desc":"","code":"int Count(int A[], int n, int x) {\n    int i, cnt = 0;\n    for (i = 0; i < n; i++)\n        if (A[i] == x) cnt++;\n    return cnt;\n}"},{"id":"A7","name":"Find：顺序查找x，返回下标，找不到返回","desc":"","code":"int Find(int A[], int n, int x) {\n    int i;\n    for (i = 0; i < n; i++)\n        if (A[i] == x) return i;\n    return -1;\n}"},{"id":"A8","name":"Sum：求区间","desc":"","code":"int Sum(int A[], int from, int to) {\n    int i, s = 0;\n    for (i = from; i <= to; i++) s += A[i];\n    return s;\n}"},{"id":"A9","name":"IsStrictInc：判断数组是否严格递增","desc":"","code":"int IsStrictInc(int A[], int n) {\n    int i;\n    for (i = 1; i < n; i++)\n        if (A[i] <= A[i - 1]) return 0;   /* 出现不增即失败 */\n    return 1;\n}"},{"id":"A10","name":"辅助数组/ 标记数组：申请、清零、释放","desc":"","code":"int *B = (int *)malloc((n + 1) * sizeof(int));  /* 下标0..n */\nfor (i = 0; i <= n; i++) B[i] = 0;          /* 清零 */\n/* 标记：B[x] = 1; 计数：B[x]++; 查询：if (B[x]) ... */\nfree(B);          /* 用完释放 */\ntypedef struct LNode {\n    int data;\n    struct LNode *next;\n} LNode, *LinkList;"},{"id":"B1","name":"Length：求表长（数据结点个数）","desc":"","code":"int Length(LinkList L) {\n    int n = 0;\n    LNode *p = L->next;\n    while (p != NULL) { n++; p = p->next; }\n    return n;\n}"},{"id":"B2","name":"GetElem：取第i 个数据结点（","desc":"","code":"LNode *GetElem(LinkList L, int i) {\n    int j = 1;\n    LNode *p = L->next;\n    if (i < 1) return NULL;\n    while (p != NULL && j < i) { p = p->next; j++; }\n    return p;\n}"},{"id":"B3","name":"DeleteNext：删除结点pre 的后继","desc":"","code":"void DeleteNext(LNode *pre) {\n    LNode *q = pre->next;\n    if (q == NULL) return;\n    pre->next = q->next;          /* 摘链 */\n    free(q);\n}"},{"id":"B4","name":"InsertAfter：把结点s 插到结点p 之后","desc":"","code":"void InsertAfter(LNode *p, LNode *s) {\n    s->next = p->next;          /* 先连后继，再改p */\n    p->next = s;\n}"},{"id":"B5","name":"RemoveTail：摘下并返回尾结点（不释放），空表返回NULL","desc":"","code":"LNode *RemoveTail(LinkList L) {\n    LNode *pre = L, *tail;\n    if (L->next == NULL) return NULL;\n    while (pre->next->next != NULL)       /* pre 停在尾结点的前驱 */\n        pre = pre->next;\n    tail = pre->next;\n    pre->next = NULL;\n    return tail;\n}"},{"id":"B6","name":"ReverseList：原地逆置（头插法）","desc":"","code":"void ReverseList(LinkList L) {\n    LNode *p = L->next, *r;\n    L->next = NULL;          /* 断开，重新头插 */\n    while (p != NULL) {\n        r = p->next;          /* 先保存后继 */\n        p->next = L->next;\n        L->next = p;\n        p = r;\n    }\n}"},{"id":"B7","name":"FindMid：快慢指针找中间结点","desc":"","code":"LNode *FindMid(LinkList L) {\n    LNode *slow = L->next, *fast = L->next;\n    if (slow == NULL) return NULL;\n    while (fast->next != NULL && fast->next->next != NULL) {\n        slow = slow->next;          /* 慢指针走1 步 */\n        fast = fast->next->next;          /* 快指针走2 步 */\n    }\n    return slow;\n}\ntypedef struct BiTNode {\n    int data;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\n#define IsLeaf(T) ((T)->lchild == NULL && (T)->rchild == NULL)"},{"id":"C1","name":"先序/ 中序/ 后序递归遍历模板","desc":"","code":"void PreOrder(BiTree T) {\n    if (T == NULL) return;\n    visit(T);          /* 根 */\n    PreOrder(T->lchild);          /* 左 */\n    PreOrder(T->rchild);          /* 右 */\n}\n\nvoid InOrder(BiTree T) {\n    if (T == NULL) return;\n    InOrder(T->lchild);\n    visit(T);          /* 中序：左根右 */\n    InOrder(T->rchild);\n}\n\nvoid PostOrder(BiTree T) {\n    if (T == NULL) return;\n    PostOrder(T->lchild);\n    PostOrder(T->rchild);\n    visit(T);          /* 后序：左右根 */\n}"},{"id":"C2","name":"DepthOrder：带深度参数的先序遍历","desc":"","code":"void DepthOrder(BiTree T, int depth) {    /* 调用：DepthOrder(root, 0) */\n    if (T == NULL) return;\n    visit(T, depth);          /* depth 为T 的深度（根为0） */\n    DepthOrder(T->lchild, depth + 1);\n    DepthOrder(T->rchild, depth + 1);\n}"},{"id":"C3","name":"LevelOrder：层次遍历（数组模拟队列）","desc":"","code":"#define MAXN 1000\n\nvoid LevelOrder(BiTree T) {\n    BiTree Q[MAXN], p;\n    int front = 0, rear = 0;\n    if (T == NULL) return;\n    Q[rear++] = T;          /* 根入队 */\n    while (front < rear) {\n        p = Q[front++];          /* 出队并访问 */\n        visit(p);\n        if (p->lchild != NULL) Q[rear++] = p->lchild;\n        if (p->rchild != NULL) Q[rear++] = p->rchild;\n    }\n}"},{"id":"C4","name":"InOrderToArray：中序序列存入数组","desc":"","code":"void InOrderToArray(BiTree T, int buf[], int *len) {   /* 调用前*len = 0 */\n    if (T == NULL) return;\n    InOrderToArray(T->lchild, buf, len);\n    buf[(*len)++] = T->data;\n    InOrderToArray(T->rchild, buf, len);\n}"},{"id":"C5","name":"SqInOrderToArray：顺序存储二叉树的中序序列","desc":"","code":"void SqInOrderToArray(int a[], int n, int i, int buf[], int *len) {\n    if (i >= n ||a[i] == -1) return;          /* 空结点 */\n    SqInOrderToArray(a, n, 2 * i + 1, buf, len);    /* 左孩子 */\n    buf[(*len)++] = a[i];\n    SqInOrderToArray(a, n, 2 * i + 2, buf, len);    /* 右孩子 */\n}\ntypedef struct {\n    int numVertices, numEdges;\n    char VerticesList[MAXV];\n    int Edge[MAXV][MAXV];          /* 非0 表示有边 */\n} MGraph;"},{"id":"D1","name":"OutDegree / InDegree：顶点i 的出度、入度","desc":"","code":"int OutDegree(MGraph G, int i) {\n    int j, d = 0;\n    for (j = 0; j < G.numVertices; j++)\n        if (G.Edge[i][j] != 0) d++;       /* 第i 行 */\n    return d;\n}\n\nint InDegree(MGraph G, int i) {\n    int j, d = 0;\n    for (j = 0; j < G.numVertices; j++)\n        if (G.Edge[j][i] != 0) d++;       /* 第i 列 */\n    return d;\n}"},{"id":"D2","name":"CalcInDegree：一次求出所有顶点的入度","desc":"","code":"void CalcInDegree(MGraph G, int indeg[]) {\n    int i, j, n = G.numVertices;\n    for (j = 0; j < n; j++) indeg[j] = 0;\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            if (G.Edge[i][j] != 0) indeg[j]++;   /* 边<i,j> 使j 入度加1 */\n}"},{"id":"D3","name":"DFS：深度优先遍历","desc":"","code":"int visited[MAXV];          /* 调用前全部置0 */\n\nvoid DFS(MGraph G, int v) {\n    int w;\n    visited[v] = 1;\n    visit(v);\n    for (w = 0; w < G.numVertices; w++)\n        if (G.Edge[v][w] != 0 && !visited[w])\n            DFS(G, w);          /* 递归访问未访问的邻接点 */\n}"},{"id":"E1","name":"枚举求最值：多重循环+ 打擂台","desc":"","code":"best = INT_MAX;\nfor (i = 0; i < n; i++)\n    for (j = 0; j < m; j++)          /* 需要几个变量就套几重循环 */\n        if (f(i, j) < best)\n            best = f(i, j);          /* 打擂台：更新最优 */"},{"id":"E2","name":"试值法：从小到大逐个试，第一个满足条件的就是答案","desc":"","code":"for (k = 1; k <= UPPER; k++)          /* UPPER：答案可能的上界 */\n    if (!Exists(k))          /* 用A7 Find 等模块判断 */\n        return k;"},{"id":"E3","name":"Max / Min / Abs 小工具","desc":"k 已知一个带有表头结点的单链表，结点结构为 |data |link |。只给出头指针 list。在不改变链表的前提下，设计一个尽可能高效的算法，查找链表中倒数第 k 个结点（k 为正整数）。查找成功则输出该结点 data 域的值并返回1；否则只返回0。要求： 1. 描述算法的基本设计思想。 2. 描述算法的详细实现步","code":"int Max(int a, int b) { return a > b ? a : b; }\nint Min(int a, int b) { return a < b ? a : b; }\n/* 绝对值直接用<stdlib.h> 中的abs(x) */"}],"questions":[{"year":2009,"no":42,"title":"单链表倒数第 k 个结点","tag":"两遍扫描","stem":"已知一个带有表头结点的单链表，结点结构为 |data |link |。只给出头指针 list。在不改变链表的前提下，设计一个尽可能高效的算法，查找链表中倒数第 k 个结点（k 为正整数）。查找成功则输出该结点 data 域的值并返回1；否则只返回0。","reqs":["1. 描述算法的基本设计思想。","2. 描述算法的详细实现步骤。","3. 用C、C++ 或Java 描述算法，关键处给出简要注释。"],"modules":"B1 Length 求表长（p. 5） B2 GetElem 取第i 个结点（p. 5）","idea":"倒数第 k 个结点就是正数第 n - k + 1 个结点（n 为表长）。先用B1 求表长 n；若 k ≤ 0 或 k > n则查找失败；否则用B2 取第 n - k + 1 个结点并输出。","steps":"1. 调用 Length(list) 得到表长 n。\n2. 若 k ≤ 0 或 k > n，返回0。\n3. 调用 GetElem(list, n-k+1) 得到目标结点 p。\n4. 输出 p->data，返回1。\n（模块中的 next 换成本题的 link）","code":"typedef struct Node {\n    int data;\n    struct Node *link;\n} Node;\n\n/* 模块B1 Length、B2 GetElem 写在这里 */\n\nint FindKthFromEnd(Node *list, int k) {\n    int n = Length(list);          /* 第一遍：求表长 */\n    Node *p;\n    if (k <= 0 || k > n) return 0;        /* k 不合法或大于表长 */\n    p = GetElem(list, n - k + 1);         /* 第二遍：正数第n-k+1 个 */\n    printf(\"%d\\n\", p->data);\n    return 1;\n}","complexity":"时间 O(n)（扫描两遍），空间 O(1)。","optimal":"暴力解的问题是要扫描两遍。把“先数长度、再走 n - k 步”合并成一遍：用两个指针 p、q，让 p 先走 k 步，与 q 拉开 k 的距离，之后两指针同步前进；p 走到空时，q 恰好停在倒数第 k 个结点。 p 先走的过程中若提前遇到空，说明 k 大于表长。时间仍为 O(n) 但只扫描一遍，空间O(1)，这是满分写法。","kind":"链表","img":"cs408_code/2009/q.webp"},{"year":2010,"no":42,"title":"数组循环左移 p 位","tag":"辅助数组","stem":"设 n (n > 1) 个整数存放在一维数组 R 中。设计一个时间和空间都尽可能高效的算法，将 R 中的序列循环左移 p (0 < p < n) 个位置，即把\n(x0, x1, . . . , xn-1) 变为 (xp, xp+1, . . . , xn-1, x0, x1, . . . , xp-1).","reqs":["1. 给出算法的基本设计思想。","2. 用C、C++ 或Java 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"A10 辅助数组（p. 5）","idea":"循环左移 p 位后，新位置 i 上的元素是原来的 R[(i + p) mod n]。用A10 申请一个长度为 n 的辅助数组 B，按这个下标关系填满 B，再把 B 拷回 R。","steps":"","code":"#include <stdlib.h>\n\nvoid LeftShift(int R[], int n, int p) {\n    int i;\n    int *B = (int *)malloc(n * sizeof(int));   /* A10：辅助数组 */\n    for (i = 0; i < n; i++)\n        B[i] = R[(i + p) % n];   /* 新位置i 放原来的第(i+p)%n 个 */\n    for (i = 0; i < n; i++)\n        R[i] = B[i];          /* 拷回原数组 */\n    free(B);\n}","complexity":"时间 O(n)，空间 O(n)。另一种暴力：每次把整个数组左移1 位，重复 p 次，时间 O(np)、空间 O(1)。两种暴力分别在空间或时间上不达标。","optimal":"目标是把空间降到 O(1) 同时保持 O(n) 时间。把数组看成两段 A = R[0..p -1]、B = R[p..n -1]，要把 AB 变成 BA。利用 (A-1B-1)-1= BA：先逆置前 p 个元素，再逆置后 n - p 个元素，最后整体逆置。写一个逆置区间 [from, to] 的函数调用三次即可，只需一个临时变量。注意三次的区间端点（p - 1 与 p）和顺序。","kind":"顺序表","img":"cs408_code/2010/q.webp"},{"year":2011,"no":42,"title":"两个等长升序序列的中位数","tag":"归并后取中间","stem":"一个长度为 L (L ≥ 1) 的升序序列 S，处在第 ⌈L/2⌉ 个位置的数称为 S 的中位数。例如 S1=(11, 13, 15, 17, 19) 的中位数是15。两个序列的中位数是它们全部元素升序合并后的中位数。例如S2= (2, 4, 6, 8, 20) 时，S1和 S2的中位数是11。现有两个等长升序序列 A 和 B，设计时间和空间都尽可能高效的算法，找出 A 和 B 的中位数。","reqs":["1. 给出算法的基本设计思想。","2. 用C、C++ 或Java 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"A5 Merge 二路归并（p. 4） A10 辅助数组（p. 5）","idea":"两个序列共 2L 个元素，合并后的中位数是第 ⌈2L/2⌉ = L 个，即下标 L -1。用A10 申请长度 2L的数组 C，用A5 把 A、B 归并到 C，返回 C[L - 1]。","steps":"","code":"#include <stdlib.h>\n\n/* 模块A5 Merge 写在这里 */\n\nint M_Search(int A[], int B[], int L) {\n    int mid;\n    int *C = (int *)malloc(2 * L * sizeof(int));   /* A10 */\n    Merge(A, L, B, L, C);          /* A5：归并 */\n    mid = C[L - 1];          /* 第L 个元素 */\n    free(C);\n    return mid;\n}","complexity":"时间 O(L)，空间 O(L)。","optimal":"：不需要真的存下合并结果。只做“合并的比较”，每次取较小者并计数，数到第 L 个时\n返回，空间降到 O(1)，时间仍是 O(L)。\n：每轮比较两序列当前区间的中位数 a、b。 a = b 时即为答案；a < b 时中位数不\n可能在 A 的较小一半、也不可能在 B 的较大一半，两边各舍弃 的一段； a > b 时对称处理。区间长度为偶数时，为了舍弃等长，较小一侧要连同自身中位数一起舍掉。重复直到两区间都只剩一个元素，取较小者。时间 O(log L)，空间 O(1)。","kind":"顺序表","img":"cs408_code/2011/q.webp"},{"year":2012,"no":42,"title":"两个单链表的共同后缀","tag":"双重循环比地址","stem":"假定用带头结点的单链表保存单词。两个单词若有相同后缀，则共享这段后缀的存储空间。例如“loading” 和“being” 从字符 i 开始共用后面的结点。str1、str2 分别指向两个单词所在单链表的头结点，结点结构为 |data |next |。设计时间上尽可能高效的算法，找出共同后缀的起始结点（图中 i 所在结点）。\nstr1 l o a d\ni n g ∧\nstr2 b e","reqs":["1. 给出算法的基本设计思想。","2. 用C、C++ 或Java 描述，关键处给出注释。","3. 说明时间复杂度。"],"modules":"E1 枚举（p. 10）","idea":"共同后缀是 ，所以要比较结点地址而不是字符。套用E1 的双重循环：对 str1 中的每个结点 p，扫描整条 str2，看是否有结点 q == p。按 str1 的顺序第一个找到的就是共同后缀的起点。","steps":"","code":"typedef struct LNode {\n    char data;\n    struct LNode *next;\n} LNode;\n\nLNode *FindCommon(LNode *str1, LNode *str2) {\n    LNode *p, *q;\n    for (p = str1->next; p != NULL; p = p->next)       /* 枚举str1 的结点 */\n        for (q = str2->next; q != NULL; q = q->next)   /* 在str2 中找同一结点 */\n            if (p == q) return p;      /* 比较地址，第一个相同即为起点 */\n    return NULL;          /* 没有共同后缀 */\n}","complexity":"设两链长为 m、n，时间 O(mn)，空间 O(1)。","optimal":"共同后缀之后两链完全重合，所以两链 后会同时到达起点。先各扫一遍求出长度m、n；让长链的指针先走 |m - n| 步，使两指针到表尾的距离相等；然后两指针同步后移，第一次 p == q 处就是起点，走到空仍未相等则无共同后缀。时间 O(m + n)，空间 O(1)。","kind":"通用套路","img":"cs408_code/2012/q.webp"},{"year":2013,"no":41,"title":"主元素","tag":"逐个计数","stem":"已知整数序列 A = (a0, a1, . . . , an-1)，其中 0 ≤ ai< n。若某个值 x 在 A 中出现次数 m > n/2，则称 x 为 A 的主元素。例如 (0, 5, 5, 3, 5, 7, 5, 5) 的主元素是5；(0, 5, 5, 3, 5, 1, 5, 7) 没有主元素。n 个元素存在一维数组中。设计尽可能高效的算法找出主元素：存在则输出该元素，否则输出-1。","reqs":["1. 给出算法的基本设计思想。","2. 用C、C++ 或Java 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"A6 Count 统计次数（p. 4） E1 枚举（p. 10）","idea":"枚举每个元素 A[i]，用A6 数出它在整个数组中出现的次数；一旦某个值的次数超过 n/2，它就是主元素。所有元素都检查完仍没有，返回 -1。","steps":"","code":"/* 模块A6 Count 写在这里 */\n\nint Majority(int A[], int n) {\n    int i;\n    for (i = 0; i < n; i++)          /* 枚举候选 */\n        if (Count(A, n, A[i]) > n / 2)       /* A6：统计次数 */\n            return A[i];          /* 超过一半即为主元素 */\n    return -1;          /* 不存在主元素 */\n}","complexity":"外层 n 次，每次A6 扫描 O(n)，时间 O(n2)，空间 O(1)。","optimal":"：题目给了 0 ≤ ai< n，开长度为 n 的计数数组，一趟统计、一趟找次\n数 > n/2 的值，时间 O(n)、空间 O(n)。\n：摩尔投票。主元素多于一半，与其他元素两两抵消后一定留下。维护候选值和\n计数：遇相同加1，遇不同减1，计数为0 时换当前元素为候选。扫完后再扫一遍 候选的实际次数是否 > n/2（候选不一定真是主元素）。时间 O(n)，空间 O(1)。","kind":"顺序表","img":"cs408_code/2013/q.webp"},{"year":2014,"no":41,"title":"二叉树的带权路径长度 WPL","tag":"先序递归带深度","stem":"二叉树的带权路径长度（WPL）是二叉树中所有叶结点的带权路径长度之和。给定二叉树 T，采用二叉链表存储。叶结点的 weight 域保存该结点的非负权值，root 指向根。设计求 T 的WPL的算法。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 给出二叉树结点的数据类型定义。","3. 根据设计思想，用C 或C++ 描述算法，关键处给出注释。"],"modules":"C2 DepthOrder 带深度遍历（p. 7）","idea":"叶结点的带权路径长度= 权值 × 叶到根的边数（根深度为0）。套用C2 带深度的先序遍历，把visit 改成：若当前结点是叶子，就把 weight * depth 累加到全局变量 wpl。","steps":"","code":"typedef struct BiTNode {\n    int weight;          /* 叶结点的权值 */\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\nint wpl;          /* 累加结果 */\n\nvoid DepthOrder(BiTree T, int depth) {  /* C2 模板 */\n    if (T == NULL) return;\n    if (T->lchild == NULL && T->rchild == NULL)\n        wpl += T->weight * depth;       /* visit：叶结点累加权值x 深度 */\n    DepthOrder(T->lchild, depth + 1);\n    DepthOrder(T->rchild, depth + 1);\n}\n\nint WPL(BiTree root) {\n    wpl = 0;\n    DepthOrder(root, 0);          /* 根的深度为0 */\n    return wpl;\n}","complexity":"每个结点访问一次，时间 O(n)；递归栈空间 O(h)，h 为树高。","optimal":"这题的直接写法已经是最优阶：每个结点至少要看一次，时间不可能低于 O(n)。得分关键不在优化，而在细节：深度从0 开始数（数的是边数）、只累加叶结点、空树返回0。也可以改写成层次遍历：用队列逐层处理，记录当前层号，出队遇到叶结点就累加权值 × 层号，时间同为O(n)，空间是队列的最大宽度。两种写法任选其一。","kind":"二叉树","img":"cs408_code/2014/q.webp"},{"year":2015,"no":41,"title":"删除绝对值重复的结点","tag":"逐个往后删","stem":"用单链表保存 m 个整数，结点结构为 |data |next |，且 |data| ≤ n（n 为正整数）。设计时间复杂度尽可能高效的算法：对于链表中data 绝对值相等的结点，只保留第一次出现的结点，删除其余绝对值相等的结点。例如链表为 21 →-15 →-15 →-7 → 15，删除后为 21 →-15 →-7。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 给出单链表结点的数据类型定义。","3. 用C 或C++ 描述算法，关键处给出注释。","4. 说明时间复杂度和空间复杂度。"],"modules":"B3 DeleteNext 删除后继（p. 5） E1 枚举（p. 10）","idea":"链表带头结点 h。双重循环：外层依次取每个保留下来的结点 p；内层用前驱指针 pre 扫描 p 之后的结点，遇到绝对值与 p->data 相同的，用B3 删除 pre 的后继。这样每个绝对值只留下最先出现的那个。","steps":"","code":"#include <stdlib.h>\n\ntypedef struct LNode {\n    int data;\n    struct LNode *next;\n} LNode, *LinkList;\n\n/* 模块B3 DeleteNext 写在这里 */\n\nvoid DelAbsDup(LinkList h) {\n    LNode *p, *pre;\n    for (p = h->next; p != NULL; p = p->next) {\n        pre = p;          /* 检查p 之后的结点 */\n        while (pre->next != NULL) {\n            if (abs(pre->next->data) == abs(p->data))\n                DeleteNext(pre);          /* B3：删重复结点，pre 不动 */\n            else\n                pre = pre->next;          /* 不重复，继续后移 */\n        }\n    }\n}","complexity":"时间 O(m2)，空间 O(1)。","optimal":"题目给了 |data| ≤ n，提示用 。开长度为 n + 1 的标志数组并清零，一趟扫描链表（用前驱指针 pre 方便删除）：若 |data| 的标志为0，置1 并保留该结点；若已为1，删除该结点。时间 O(m)，空间 O(n)。这是本题标准答案，注意删除时 pre 不后移。","kind":"链表","img":"cs408_code/2015/q.webp"},{"year":2016,"no":43,"title":"集合划分","tag":"排序后对半分","stem":"已知由 n (n ≥ 2) 个正整数构成的集合 A = {ak| 0 ≤ k < n}，把它划分成两个不相交的子集 A1和 A2，元素个数分别是 n1 和 n2，元素之和分别是 S1 和 S2。设计一个尽可能高效的划分算法，使 |n1 - n2| 最小，且 |S1 - S2| 最大。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"A2 SelectSort 选择排序（p. 3） A8 Sum 区间求和（p. 4）","idea":"|n1 - n2| 最小，两个子集大小只能是 ⌊n/2⌋ 和 ⌈n/2⌉。大小确定后，要使和的差最大，就让 A1 取最小的 ⌊n/2⌋ 个数，A2取其余较大的数。所以先用A2 升序排序，再用A8 分别求前 ⌊n/2⌋ 个和其余元素的和。","steps":"","code":"/* 模块A1 Swap、A2 SelectSort、A8 Sum 写在这里 */\n\nint SetPartition(int A[], int n) {\n    int s1, s2;\n    SelectSort(A, n);          /* A2：升序排序 */\n    s1 = Sum(A, 0, n / 2 - 1);        /* A8：较小的n/2 个 */\n    s2 = Sum(A, n / 2, n - 1);        /* A8：其余较大的 */\n    return s2 - s1;          /* 最大的|S1 - S2| */\n}","complexity":"时间 O(n2)（换成A3 快速排序可到 O(n log n)），空间 O(1)。","optimal":"我们只需要“较小的一半”和“较大的一半”，两半 是否有序无所谓，所以不必全排序。借用快速排序的划分：选枢轴把当前区间分成两部分，若枢轴最终位置恰为 ⌊n/2⌋ 就停止；若在它左边，只对右半继续划分；在右边则只对左半继续划分（每次只进入一侧）。结束后 A[0..n/2-1] 都不大于 A[n/2..n-1]，分别求和即可。平均时间 O(n)，空间 O(1)。","kind":"顺序表","img":"cs408_code/2016/q.webp"},{"year":2017,"no":41,"title":"表达式树转中缀表达式","tag":"中序遍历加括号","stem":"设计一个算法，把给定的表达式树（二叉树）转换成等价的中缀表达式并输出，用括号反映运算次序。例如下面两棵树：\n∗ +\n+ ∗ ∗ -\na b c - a b -\nd c d\n表达式树1 表达式树2\n输出分别为 (a+b)*(c*(-d)) 和 (a*b)+(-(c-d))。结点定义：\nnode {\ndata[10]; /* 操作数或操作符 */\nnode *left, *right;\n} BTree;","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述算法，关键处给出注释。"],"modules":"C1 中序遍历模板（p. 7）","idea":"表达式树的中序序列就是不带括号的中缀式。在C1 中序模板上改：叶结点（操作数）直接输出；分支结点（操作符）在“左子树、根、右子树”前后各输出一个括号。根结点和叶结点不加括号，用参数 deep 记录深度来区分根。只有右孩子的结点是一元负号，左子树为空，自然输出成 (-d)。","steps":"","code":"#include <stdio.h>\n\nvoid BtreeToExp(BTree *root, int deep) {   /* C1 中序模板+ 括号 */\n    if (root == NULL) return;\n    if (root->left == NULL && root->right == NULL) {\n        printf(\"%s\", root->data);          /* 叶结点：操作数 */\n    } else {\n        if (deep > 1) printf(\"(\");         /* 非根的操作符加括号 */\n        BtreeToExp(root->left, deep + 1);  /* 左 */\n        printf(\"%s\", root->data);          /* 根：操作符 */\n        BtreeToExp(root->right, deep + 1); /* 右 */\n        if (deep > 1) printf(\")\");\n    }\n}\n\nvoid BtreeToE(BTree *root) {\n    BtreeToExp(root, 1);          /* 根的深度为1 */\n}","complexity":"时间 O(n)，递归栈空间 O(h)。","optimal":"更“暴力”的写法是对 操作符结点都加括号（包括根），逻辑最简单，但输出会在最外层多一对括号，与题目示例不一致，可能被扣细节分。上面用 deep 去掉根的括号，就是标准答案，时间已经是 O(n) 最优，不需要再优化。要点：叶子不加括号、根不加括号、一元运算符靠“左子树为空”自然处理。","kind":"二叉树","img":"cs408_code/2017/q.webp"},{"year":2018,"no":41,"title":"数组中未出现的最小正整数","tag":"从1 开始逐个试","stem":"给定一个含 n (n ≥ 1) 个整数的数组，设计时间上尽可能高效的算法，找出数组中没有出现的最小正整数。例如 {-5, 3, 2, 3} 的答案是1，{1, 2, 3} 的答案是4。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"E2 试值法（p. 10） A7 Find 顺序查找（p. 4）","idea":"n 个数最多占满 1 ∼ n，所以答案一定在 1 ∼ n + 1 之间。套用E2 试值法：从 k = 1 开始依次尝试，用A7 在数组中查找 k；第一个找不到的 k 就是答案； 1 ∼ n 都找到则答案为 n + 1。","steps":"","code":"/* 模块A7 Find 写在这里 */\n\nint FindMissMin(int A[], int n) {\n    int k;\n    for (k = 1; k <= n; k++)          /* E2：依次尝试1..n */\n        if (Find(A, n, k) == -1)         /* A7：k 没出现 */\n            return k;\n    return n + 1;          /* 1..n 全部出现 */\n}","complexity":"时间 O(n2)，空间 O(1)。","optimal":"：以空间换时间。开长度为 n 的标记数组 B 并清零；扫描 A，若 1 ≤ A[i] ≤\nn 就令 B[A[i] - 1] = 1（其他值直接忽略）；再从头找第一个 B[i] = 0 的位置，答案为 i + 1；全为1 则答案为 n + 1。时间 O(n)，空间 O(n)。\n：把数组自身当哈希表，把在 1 ∼ n 内的 A[i] 交换到下标 A[i] - 1 处（用while\n反复交换，目标位置已是正确值时停止，防止死循环），然后找第一个 A[i]̸ = i + 1 的位置。时间 O(n)，空间 O(1)。","kind":"通用套路","img":"cs408_code/2018/q.webp"},{"year":2019,"no":41,"title":"单链表重排","tag":"反复摘尾结点","stem":"线性表 L = (a1, a2, . . . , an) 用带头结点的单链表保存：\nnode {\ndata;\nnode *next;\n} NODE;设计空间复杂度为 O(1)、时间上尽可能高效的算法，把各结点重排为\nL^′= (a1, an, a2, an-1, a3, an-2, . . . ).","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。","3. 说明时间复杂度。"],"modules":"B5 RemoveTail 摘尾结点（p. 6） B4 InsertAfter 插入（p. 5）","idea":"指针 p 从 a1开始。只要 p 后面还有至少两个结点，就用B5 摘下当前链表的尾结点，再用B4 把它插到 p 之后，然后 p 跳到被插入结点的下一个（即原来 p 的后继），重复。例：1, 2, 3, 4, 5 →1, 5, 2, 3, 4 → 1, 5, 2, 4, 3。只用指针，满足 O(1) 空间。（模块中的 LNode 换成本题的 NODE）","steps":"","code":"/* 模块B4 InsertAfter、B5 RemoveTail 写在这里 */\n\nvoid Rearrange(NODE *head) {\n    NODE *p = head->next, *last;\n    while (p != NULL && p->next != NULL && p->next->next != NULL) {\n        last = RemoveTail(head);         /* B5：摘下尾结点 */\n        InsertAfter(p, last);          /* B4：插到p 之后 */\n        p = last->next;          /* 跳到下一个原顺序结点 */\n    }\n}","complexity":"每轮B5 找尾要 O(n)，共约 n/2 轮，时间 O(n2)；空间 O(1)。（另一种暴力：把结点指针存入长度 n 的数组后按新顺序重连，时间 O(n)，但空间 O(n)，\n，不推荐。）","optimal":"暴力解慢在每轮都从头找尾。后半段的结点是按“从尾到头”的顺序被取出的，所以可以一次性把后半段 ，就能按顺序拿到 an, an-1, . . . ：\n1. 快慢指针找中点（慢走1 步、快走2 步），把链表断成前后两半；\n2. 原地逆置后半段（头插法或三指针）；\n3. 把逆置后的后半段结点交替插入前半段。\n三步各 O(n)，总时间 O(n)，空间 O(1)。注意断开时把前半段尾结点的 next 置空。","kind":"链表","img":"cs408_code/2019/q.webp"},{"year":2020,"no":41,"title":"三元组的最小距离","tag":"三重循环枚举","stem":"定义三元组 (a, b, c)（a、b、c 均为正数）的距离\nD = |a - b| + |b - c| + |c - a|.\n给定三个非空整数集合 S1、S2、S3，分别按升序存在三个数组中。设计尽可能高效的算法，求所有三元组 (a, b, c)（a ∈ S1, b ∈ S2, c ∈ S3）中的最小距离。例如 S1= {-1, 0, 9}，S2= {-25, -10, 10, 11}，S3= {2, 9, 17, 30, 41}，最小距离为2，对应三元组 (9, 10, 9)。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"E1 枚举求最值（p. 10） E3 Abs（p. 10）","idea":"套用E1：三重循环枚举所有三元组 (S1[i], S2[j], S3[k])，按定义用 abs 计算距离 D，打擂台记录最小值。","steps":"","code":"#include <stdlib.h>\n#include <limits.h>\n\nint FindMinTrip(int A[], int n, int B[], int m, int C[], int p) {\n    int i, j, k, D, Dmin = INT_MAX;          /* E1：求最小，初值取最大 */\n    for (i = 0; i < n; i++)\n        for (j = 0; j < m; j++)\n            for (k = 0; k < p; k++) {\n                D = abs(A[i] - B[j]) + abs(B[j] - C[k]) + abs(C[k] - A[i]);\n                if (D < Dmin) Dmin = D;      /* 打擂台 */\n            }\n    return Dmin;\n}","complexity":"时间 O(nmp)，空间 O(1)。","optimal":"：把三个数排好序后可得 D = 2 (max - min)，即只需让三个数中的最大值与最小值尽\n量接近。\n：三个数组各设一个下标，初始都指向首元素。每轮计算当前距离并更新最小值，然后\n把 所在数组的下标后移一位（移动最大值或中间值只会让差变大或不变，只有抬高最小值才可能缩小差）。任一数组走到末尾即结束。时间 O(n + m + p)，空间 O(1)。","kind":"通用套路","img":"cs408_code/2020/q.webp"},{"year":2021,"no":41,"title":"判断是否存在 EL 路径","tag":"逐个顶点求度","stem":"已知无向连通图 G 由顶点集 V 和边集 E 组成，|E| > 0。当 G 中度为奇数的顶点个数是不超过2 的偶数时， G 存在一条包含所有边、长度为 |E| 的路径（称为EL 路径）。图采用邻接矩阵存储：\n{\nnumVertices, numEdges;VerticesList[MAXV];Edge[MAXV][MAXV];\n} MGraph;设计算法 int IsExistEL(MGraph G)：存在EL 路径返回1，否则返回0。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"D1 OutDegree 求度（p. 9）","idea":"题目已给出判定条件，只要数出奇度顶点个数，判断是否为0 或2。无向图中顶点 i 的度= 第 i行非0 元素个数，直接调用D1 的 OutDegree。","steps":"","code":"/* 模块D1 OutDegree 写在这里 */\n\nint IsExistEL(MGraph G) {\n    int i, count = 0;\n    for (i = 0; i < G.numVertices; i++)\n        if (OutDegree(G, i) % 2 != 0)    /* D1：无向图的度= 行中非0 个数 */\n            count++;          /* 奇度顶点计数 */\n    if (count == 0 || count == 2) return 1;\n    return 0;\n}","complexity":"n 个顶点各扫一行，时间 O(n2)，空间 O(1)。","optimal":"邻接矩阵存储下，求所有顶点的度必须看遍整个矩阵，O(n2) 已是最优阶，这个“暴力解”就是满分答案。可做的小改进：奇度顶点数一旦超过2 就提前返回0。得分细节：用“非0 即有边”计数，不要把矩阵元素直接累加（带权图会出错）；不需要真的去找路径，也不需要再判连通（题目已保证）。若改用邻接表，时间可到 O(n + e)。","kind":"图","img":"cs408_code/2021/q.webp"},{"year":2022,"no":41,"title":"顺序存储的二叉树是否为二叉搜索树","tag":"中序存数组再检查","stem":"非空二叉树 T 的结点值都是正整数，用顺序存储保存：\n{\nSqBiTNode[MAX_SIZE]; /* 不存在的结点用-1 表示 */ElemNum; /* 实际占用的元素个数 */\n} SqBiTree;下标0 是根，下标 i 的左孩子是 2i + 1，右孩子是 2i + 2。例如：\n下标 0 1 2 3 4 5 6 7 8 9 10T1（ElemNum = 10） 40 25 60 -1 30 -1 80 -1 -1 27T2（ElemNum = 11） 40 50 60 -1 30 -1 -1 -1 -1 -1 35\nT1：中序25, 27, 30, 40, 60, 80 T2：中序50, 30, 35, 40, 60\nT1是二叉搜索树，T2不是。设计尽可能高效的算法，是二叉搜索树返回true，否则返回false。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。"],"modules":"C5 顺序存储树的中序（p. 8） A9 IsStrictInc 判递增（p. 4）","idea":"二叉搜索树的中序序列严格递增。先用C5 按下标关系把顺序存储的树的中序序列存入辅助数组（下标越界或值为 -1 视为空），再用A9 检查辅助数组是否严格递增。","steps":"","code":"#include <stdbool.h>\n\n/* 模块C5 SqInOrderToArray、A9 IsStrictInc 写在这里 */\n\nbool IsBST(SqBiTree T) {\n    int buf[MAX_SIZE], len = 0;\n    SqInOrderToArray(T.SqBiTNode, T.ElemNum, 0, buf, &len);  /* C5 */\n    return IsStrictInc(buf, len);          /* A9 */\n}","complexity":"时间 O(n)，空间 O(n)（辅助数组）+ 递归栈 O(h)。","optimal":"判断“严格递增”只需要比较相邻两个值，没必要把整个中序序列存下来。中序遍历时只保存一个变量 prev（上一个访问的结点值，初始可设为0 或用标志表示“还没有前驱”，因为结点值都是正整数），每访问一个结点就和 prev 比较，若不大于 prev 立即返回false 并逐层退出。时间O(n)，额外空间降为递归栈 O(h)。易错点：-1 是空结点不参与比较；相等也不算二叉搜索树；下标要小于 ElemNum。","kind":"二叉树","img":"cs408_code/2022/q.webp"},{"year":2023,"no":41,"title":"输出 K 顶点","tag":"逐个顶点比较出入度","stem":"有向图 G 采用邻接矩阵存储：\n{\nnumVertices, numEdges;VerticesList[MAXV];Edge[MAXV][MAXV]; /* Edge[i][j] 非0 表示有向边<i, j> */\n} MGraph;出度大于入度的顶点称为K 顶点。设计算法 int printVertices(MGraph G)，输出 G 中所有K 顶点，并返回K 顶点的个数。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。"],"modules":"D1 OutDegree / InDegree（p. 9）","idea":"对每个顶点 i，用D1 求出度（第 i 行非0 个数）和入度（第 i 列非0 个数）。出度大于入度则输出 VerticesList[i] 并计数，最后返回计数。","steps":"","code":"#include <stdio.h>\n\n/* 模块D1 OutDegree、InDegree 写在这里 */\n\nint printVertices(MGraph G) {\n    int i, count = 0;\n    for (i = 0; i < G.numVertices; i++)\n        if (OutDegree(G, i) > InDegree(G, i)) {   /* D1：K 顶点 */\n            printf(\"%c \", G.VerticesList[i]);\n            count++;\n        }\n    return count;\n}","complexity":"每个顶点扫一行一列，时间 O(n2)，空间 O(1)。","optimal":"邻接矩阵下要知道所有顶点的出入度，必须看遍 n2个元素，O(n2) 已是最优阶，上面就是满分答案。另一种等价写法：开 in[]、out[] 两个数组，整个矩阵只扫一遍，遇到 Edge[i][j] 非0 就out[i]++、in[j]++，最后统一比较；时间仍 O(n2)，空间 O(n)，常数稍小。注意按“非0”判断有边，并且既要输出又要返回个数。","kind":"图","img":"cs408_code/2023/q.webp"},{"year":2024,"no":41,"title":"判断有向图的拓扑序列是否唯一","tag":"","stem":"有向图 G 采用邻接矩阵存储：\n{\nnumVertices, numEdges;verticesList[MAXV];Edge[MAXV][MAXV];\n} MGraph;设计算法 int uniquely(MGraph G)：若 G 存在唯一的拓扑序列，返回1，否则返回0。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。"],"modules":"D2 CalcInDegree 求入度（p. 9）","idea":"按拓扑排序的过程模拟，不用队列：先用D2 求出所有顶点的入度。共进行 n 步，每步扫描全部顶点，数出“未输出且入度为0”的顶点个数：个数为0，说明有环（不存在拓扑序列）；个数大于1，说明这一步有多种选择（不唯一），都返回0。个数恰为1 时输出它，并把它所有后继的入度减1。n 步都顺利完成则返回1。","steps":"","code":"/* 模块D2 CalcInDegree 写在这里 */\n\nint uniquely(MGraph G) {\n    int n = G.numVertices, i, j, step, cnt, v;\n    int indeg[MAXV], visited[MAXV];\n    CalcInDegree(G, indeg);          /* D2：求所有入度 */\n    for (i = 0; i < n; i++) visited[i] = 0;\n    for (step = 0; step < n; step++) {\n        cnt = 0; v = -1;\n        for (i = 0; i < n; i++)          /* 找未输出且入度为0 的顶点 */\n            if (!visited[i] && indeg[i] == 0) { cnt++; v = i; }\n        if (cnt != 1) return 0;   /* 0 个：有环；多于1 个：不唯一 */\n        visited[v] = 1;          /* 输出v */\n        for (j = 0; j < n; j++)   /* 删去v 的出边 */\n            if (G.Edge[v][j] != 0) indeg[j]--;\n    }\n    return 1;\n}","complexity":"D2 求入度 O(n2)，n 步每步 O(n)，总时间 O(n2)；空间 O(n)。","optimal":"标准写法是Kahn 算法：入度为0 的顶点入队，每步出队一个、更新后继入度、新的入度为0 的顶点入队；唯一性判断改为“每步开始时队列中 只有1 个顶点”，否则返回0；最后输出个数不足 n 则有环返回0。队列省掉了每步扫描全部顶点的开销。在邻接矩阵下，删边本身就要扫一行，所以总时间仍为 O(n2)；若用邻接表存储，可降为 O(n + e)。暴力版与最优版在矩阵上同阶，考场上写哪个都能拿分。","kind":"图","img":"cs408_code/2024/q.webp"},{"year":2025,"no":41,"title":"每个元素与右侧（含自身）乘积的最大值","tag":"双重循环","stem":"有两个长度均为 n 的一维整型数组 A 和 res。对 A 中每个元素 A[i]，计算 A[i] 与 A[j] (i ≤ j ≤n - 1) 乘积的最大值，存入 res[i]。例如 A = {1, 4, -9, 6} 时，res = {6, 24, 81, 36}。设计时间和空间都尽可能高效的算法 void calMulMax(int A[], int res[], int n)。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述，关键处给出注释。","3. 说明时间复杂度和空间复杂度。"],"modules":"E1 枚举求最值（p. 10） E3 Max（p. 10）","idea":"按定义直接算，套用E1：对每个 i，枚举所有 j (i ≤ j ≤ n - 1)，用 Max 打擂台求 A[i] × A[j] 的最大值，存入 res[i]。 j = i 时乘积为 A[i]2，作为初值。","steps":"","code":"/* 模块E3 Max 写在这里 */\n\nvoid calMulMax(int A[], int res[], int n) {\n    int i, j, mx;\n    for (i = 0; i < n; i++) {\n        mx = A[i] * A[i];          /* j = i 的情况作初值 */\n        for (j = i + 1; j < n; j++)\n            mx = Max(mx, A[i] * A[j]);     /* E1 + E3：打擂台 */\n        res[i] = mx;\n    }\n}","complexity":"时间 O(n2)，空间 O(1)。","optimal":"固定 A[i] 后，乘积最大的 A[j] 只有两种可能： A[i] ≥ 0 时取后缀 A[i..n - 1] 的 ；A[i] < 0时取后缀的 （负负得正）。所以不必每次扫描右侧： 扫描，用两个变量维护当前后缀的最大值和最小值（先用 A[i] 更新这两个变量，再计算 res[i]），每个位置 O(1) 得出结果。时间 O(n)，空间 O(1)（res 是题目给的输出数组，不算额外空间）。","kind":"通用套路","img":"cs408_code/2025/q.webp"},{"year":2026,"no":41,"title":"二叉搜索树中与 K 绝对差最小的结点","tag":"中序存数组再扫描","stem":"二叉搜索树用二叉链表存储：\nBSTNode {\ndata;\nBSTNode *left, *right;\n} BSTNode, *BTNode;给定二叉搜索树 T 和整数 K，找出树中关键字与 K 之差的绝对值最小的所有结点，输出这个绝对值以及相应结点的关键字。","reqs":["1. 给出算法的基本设计思想。","2. 用C 或C++ 描述算法。"],"modules":"C4 InOrderToArray 中序存数组（p. 8） E1 打擂台（p. 10） E3 Abs（p. 10）","idea":"先用C4 把整棵树的关键字按中序存入数组 buf（二叉搜索树中序为升序），问题就变成数组上的问题：第一遍扫描数组，用E1 打擂台求出最小的 |buf[i] - K|；第二遍扫描，输出所有差等于最小值的关键字。可能有两个结点并列（一个比 K 小、一个比 K 大且差相等），第二遍会把它们都输出。（模块C4 中的 lchild/rchild 换成本题的 left/right）","steps":"","code":"#include <stdio.h>\n#include <stdlib.h>\n#include <limits.h>\n#define MAXN 1000\n\n/* 模块C4 InOrderToArray 写在这里 */\n\nvoid Solve(BTNode T, int K) {\n    int buf[MAXN], len = 0, i, minDiff = INT_MAX;\n    InOrderToArray(T, buf, &len);          /* C4：中序存入数组 */\n    for (i = 0; i < len; i++)          /* E1：求最小绝对差 */\n        if (abs(buf[i] - K) < minDiff) minDiff = abs(buf[i] - K);\n    printf(\"min |data-K|= %d\\nnodes: \", minDiff);\n    for (i = 0; i < len; i++)          /* 输出达到最小差的结点 */\n        if (abs(buf[i] - K) == minDiff) printf(\"%d \", buf[i]);\n    printf(\"\\n\");\n}","complexity":"时间 O(n)，空间 O(n)（数组）+ 递归栈 O(h)。","optimal":"利用二叉搜索树的有序性：与 K 最接近的关键字只可能是 K 本身，或 K 的前驱（小于 K 的最大值）与后继（大于 K 的最小值）。它们都在 K 上：当前结点小于 K 时它是候选前驱，向右走；大于 K 时它是候选后继，向左走；等于 K 时差为0，直接得到答案。走到空后比较前驱、后继与 K 的差，取较小者；两者相等就两个都输出。时间 O(h)，空间 O(1)（迭代实现）。注意前驱或后继可能不存在的边界情况。","kind":"二叉树","img":"cs408_code/2026/q.webp"}]}
+{
+ "meta": {
+  "source": "408 算法大题暴力解 · 2009–2026 真题（做题本最TOP）",
+  "questionCount": 18,
+  "moduleCount": 28,
+  "years": [
+   2009,
+   2026
+  ]
+ },
+ "modules": [
+  {
+   "id": "A1",
+   "name": "Swap：交换两个元素",
+   "desc": "",
+   "code": "void Swap(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}"
+  },
+  {
+   "id": "A2",
+   "name": "SelectSort：简单选择排序（升序）",
+   "desc": "",
+   "code": "void SelectSort(int A[], int n) {\n    int i, j, min;\n    for (i = 0; i < n - 1; i++) {\n        min = i;          /* 在A[i..n-1] 中找最小 */\n        for (j = i + 1; j < n; j++)\n            if (A[j] < A[min]) min = j;\n        if (min != i) Swap(&A[i], &A[min]);\n    }\n}"
+  },
+  {
+   "id": "A3",
+   "name": "QuickSort：快速排序（含Partition 划分）",
+   "desc": "",
+   "code": "int Partition(int A[], int low, int high) {\n    int pivot = A[low];          /* 第一个元素作枢轴 */\n    while (low < high) {\n        while (low < high && A[high] >= pivot) high--;\n        A[low] = A[high];          /* 比枢轴小的移到左边 */\n        while (low < high && A[low] <= pivot) low++;\n        A[high] = A[low];          /* 比枢轴大的移到右边 */\n    }\n    A[low] = pivot;\n    return low;          /* 枢轴最终位置 */\n}\n\nvoid QuickSort(int A[], int low, int high) {\n    if (low < high) {\n        int p = Partition(A, low, high);\n        QuickSort(A, low, p - 1);\n        QuickSort(A, p + 1, high);\n    }\n}"
+  },
+  {
+   "id": "A4",
+   "name": "Reverse：逆置区间",
+   "desc": "",
+   "code": "void Reverse(int A[], int from, int to) {\n    while (from < to) {\n        Swap(&A[from], &A[to]);\n        from++; to--;\n    }\n}"
+  },
+  {
+   "id": "A5",
+   "name": "Merge：两个升序数组归并到C",
+   "desc": "",
+   "code": "void Merge(int A[], int n, int B[], int m, int C[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < n && j < m)          /* 取两者中较小的 */\n        C[k++] = (A[i] <= B[j]) ? A[i++] : B[j++];\n    while (i < n) C[k++] = A[i++];        /* 剩余部分直接接上 */\n    while (j < m) C[k++] = B[j++];\n}"
+  },
+  {
+   "id": "A6",
+   "name": "Count：统计x 出现的次数",
+   "desc": "",
+   "code": "int Count(int A[], int n, int x) {\n    int i, cnt = 0;\n    for (i = 0; i < n; i++)\n        if (A[i] == x) cnt++;\n    return cnt;\n}"
+  },
+  {
+   "id": "A7",
+   "name": "Find：顺序查找x，返回下标，找不到返回",
+   "desc": "",
+   "code": "int Find(int A[], int n, int x) {\n    int i;\n    for (i = 0; i < n; i++)\n        if (A[i] == x) return i;\n    return -1;\n}"
+  },
+  {
+   "id": "A8",
+   "name": "Sum：求区间",
+   "desc": "",
+   "code": "int Sum(int A[], int from, int to) {\n    int i, s = 0;\n    for (i = from; i <= to; i++) s += A[i];\n    return s;\n}"
+  },
+  {
+   "id": "A9",
+   "name": "IsStrictInc：判断数组是否严格递增",
+   "desc": "",
+   "code": "int IsStrictInc(int A[], int n) {\n    int i;\n    for (i = 1; i < n; i++)\n        if (A[i] <= A[i - 1]) return 0;   /* 出现不增即失败 */\n    return 1;\n}"
+  },
+  {
+   "id": "A10",
+   "name": "辅助数组/ 标记数组：申请、清零、释放",
+   "desc": "",
+   "code": "int *B = (int *)malloc((n + 1) * sizeof(int));  /* 下标0..n */\nfor (i = 0; i <= n; i++) B[i] = 0;          /* 清零 */\n/* 标记：B[x] = 1; 计数：B[x]++; 查询：if (B[x]) ... */\nfree(B);          /* 用完释放 */\ntypedef struct LNode {\n    int data;\n    struct LNode *next;\n} LNode, *LinkList;"
+  },
+  {
+   "id": "B1",
+   "name": "Length：求表长（数据结点个数）",
+   "desc": "",
+   "code": "int Length(LinkList L) {\n    int n = 0;\n    LNode *p = L->next;\n    while (p != NULL) { n++; p = p->next; }\n    return n;\n}"
+  },
+  {
+   "id": "B2",
+   "name": "GetElem：取第i 个数据结点（",
+   "desc": "",
+   "code": "LNode *GetElem(LinkList L, int i) {\n    int j = 1;\n    LNode *p = L->next;\n    if (i < 1) return NULL;\n    while (p != NULL && j < i) { p = p->next; j++; }\n    return p;\n}"
+  },
+  {
+   "id": "B3",
+   "name": "DeleteNext：删除结点pre 的后继",
+   "desc": "",
+   "code": "void DeleteNext(LNode *pre) {\n    LNode *q = pre->next;\n    if (q == NULL) return;\n    pre->next = q->next;          /* 摘链 */\n    free(q);\n}"
+  },
+  {
+   "id": "B4",
+   "name": "InsertAfter：把结点s 插到结点p 之后",
+   "desc": "",
+   "code": "void InsertAfter(LNode *p, LNode *s) {\n    s->next = p->next;          /* 先连后继，再改p */\n    p->next = s;\n}"
+  },
+  {
+   "id": "B5",
+   "name": "RemoveTail：摘下并返回尾结点（不释放），空表返回NULL",
+   "desc": "",
+   "code": "LNode *RemoveTail(LinkList L) {\n    LNode *pre = L, *tail;\n    if (L->next == NULL) return NULL;\n    while (pre->next->next != NULL)       /* pre 停在尾结点的前驱 */\n        pre = pre->next;\n    tail = pre->next;\n    pre->next = NULL;\n    return tail;\n}"
+  },
+  {
+   "id": "B6",
+   "name": "ReverseList：原地逆置（头插法）",
+   "desc": "",
+   "code": "void ReverseList(LinkList L) {\n    LNode *p = L->next, *r;\n    L->next = NULL;          /* 断开，重新头插 */\n    while (p != NULL) {\n        r = p->next;          /* 先保存后继 */\n        p->next = L->next;\n        L->next = p;\n        p = r;\n    }\n}"
+  },
+  {
+   "id": "B7",
+   "name": "FindMid：快慢指针找中间结点",
+   "desc": "",
+   "code": "LNode *FindMid(LinkList L) {\n    LNode *slow = L->next, *fast = L->next;\n    if (slow == NULL) return NULL;\n    while (fast->next != NULL && fast->next->next != NULL) {\n        slow = slow->next;          /* 慢指针走1 步 */\n        fast = fast->next->next;          /* 快指针走2 步 */\n    }\n    return slow;\n}\ntypedef struct BiTNode {\n    int data;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\n#define IsLeaf(T) ((T)->lchild == NULL && (T)->rchild == NULL)"
+  },
+  {
+   "id": "C1",
+   "name": "先序/ 中序/ 后序递归遍历模板",
+   "desc": "",
+   "code": "void PreOrder(BiTree T) {\n    if (T == NULL) return;\n    visit(T);          /* 根 */\n    PreOrder(T->lchild);          /* 左 */\n    PreOrder(T->rchild);          /* 右 */\n}\n\nvoid InOrder(BiTree T) {\n    if (T == NULL) return;\n    InOrder(T->lchild);\n    visit(T);          /* 中序：左根右 */\n    InOrder(T->rchild);\n}\n\nvoid PostOrder(BiTree T) {\n    if (T == NULL) return;\n    PostOrder(T->lchild);\n    PostOrder(T->rchild);\n    visit(T);          /* 后序：左右根 */\n}"
+  },
+  {
+   "id": "C2",
+   "name": "DepthOrder：带深度参数的先序遍历",
+   "desc": "",
+   "code": "void DepthOrder(BiTree T, int depth) {    /* 调用：DepthOrder(root, 0) */\n    if (T == NULL) return;\n    visit(T, depth);          /* depth 为T 的深度（根为0） */\n    DepthOrder(T->lchild, depth + 1);\n    DepthOrder(T->rchild, depth + 1);\n}"
+  },
+  {
+   "id": "C3",
+   "name": "LevelOrder：层次遍历（数组模拟队列）",
+   "desc": "",
+   "code": "#define MAXN 1000\n\nvoid LevelOrder(BiTree T) {\n    BiTree Q[MAXN], p;\n    int front = 0, rear = 0;\n    if (T == NULL) return;\n    Q[rear++] = T;          /* 根入队 */\n    while (front < rear) {\n        p = Q[front++];          /* 出队并访问 */\n        visit(p);\n        if (p->lchild != NULL) Q[rear++] = p->lchild;\n        if (p->rchild != NULL) Q[rear++] = p->rchild;\n    }\n}"
+  },
+  {
+   "id": "C4",
+   "name": "InOrderToArray：中序序列存入数组",
+   "desc": "",
+   "code": "void InOrderToArray(BiTree T, int buf[], int *len) {   /* 调用前*len = 0 */\n    if (T == NULL) return;\n    InOrderToArray(T->lchild, buf, len);\n    buf[(*len)++] = T->data;\n    InOrderToArray(T->rchild, buf, len);\n}"
+  },
+  {
+   "id": "C5",
+   "name": "SqInOrderToArray：顺序存储二叉树的中序序列",
+   "desc": "",
+   "code": "void SqInOrderToArray(int a[], int n, int i, int buf[], int *len) {\n    if (i >= n ||a[i] == -1) return;          /* 空结点 */\n    SqInOrderToArray(a, n, 2 * i + 1, buf, len);    /* 左孩子 */\n    buf[(*len)++] = a[i];\n    SqInOrderToArray(a, n, 2 * i + 2, buf, len);    /* 右孩子 */\n}\ntypedef struct {\n    int numVertices, numEdges;\n    char VerticesList[MAXV];\n    int Edge[MAXV][MAXV];          /* 非0 表示有边 */\n} MGraph;"
+  },
+  {
+   "id": "D1",
+   "name": "OutDegree / InDegree：顶点i 的出度、入度",
+   "desc": "",
+   "code": "int OutDegree(MGraph G, int i) {\n    int j, d = 0;\n    for (j = 0; j < G.numVertices; j++)\n        if (G.Edge[i][j] != 0) d++;       /* 第i 行 */\n    return d;\n}\n\nint InDegree(MGraph G, int i) {\n    int j, d = 0;\n    for (j = 0; j < G.numVertices; j++)\n        if (G.Edge[j][i] != 0) d++;       /* 第i 列 */\n    return d;\n}"
+  },
+  {
+   "id": "D2",
+   "name": "CalcInDegree：一次求出所有顶点的入度",
+   "desc": "",
+   "code": "void CalcInDegree(MGraph G, int indeg[]) {\n    int i, j, n = G.numVertices;\n    for (j = 0; j < n; j++) indeg[j] = 0;\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            if (G.Edge[i][j] != 0) indeg[j]++;   /* 边<i,j> 使j 入度加1 */\n}"
+  },
+  {
+   "id": "D3",
+   "name": "DFS：深度优先遍历",
+   "desc": "",
+   "code": "int visited[MAXV];          /* 调用前全部置0 */\n\nvoid DFS(MGraph G, int v) {\n    int w;\n    visited[v] = 1;\n    visit(v);\n    for (w = 0; w < G.numVertices; w++)\n        if (G.Edge[v][w] != 0 && !visited[w])\n            DFS(G, w);          /* 递归访问未访问的邻接点 */\n}"
+  },
+  {
+   "id": "E1",
+   "name": "枚举求最值：多重循环+ 打擂台",
+   "desc": "",
+   "code": "best = INT_MAX;\nfor (i = 0; i < n; i++)\n    for (j = 0; j < m; j++)          /* 需要几个变量就套几重循环 */\n        if (f(i, j) < best)\n            best = f(i, j);          /* 打擂台：更新最优 */"
+  },
+  {
+   "id": "E2",
+   "name": "试值法：从小到大逐个试，第一个满足条件的就是答案",
+   "desc": "",
+   "code": "for (k = 1; k <= UPPER; k++)          /* UPPER：答案可能的上界 */\n    if (!Exists(k))          /* 用A7 Find 等模块判断 */\n        return k;"
+  },
+  {
+   "id": "E3",
+   "name": "Max / Min / Abs 小工具",
+   "desc": "k 已知一个带有表头结点的单链表，结点结构为 |data |link |。只给出头指针 list。在不改变链表的前提下，设计一个尽可能高效的算法，查找链表中倒数第 k 个结点（k 为正整数）。查找成功则输出该结点 data 域的值并返回1；否则只返回0。要求： 1. 描述算法的基本设计思想。 2. 描述算法的详细实现步",
+   "code": "int Max(int a, int b) { return a > b ? a : b; }\nint Min(int a, int b) { return a < b ? a : b; }\n/* 绝对值直接用<stdlib.h> 中的abs(x) */"
+  }
+ ],
+ "questions": [
+  {
+   "year": 2009,
+   "no": 42,
+   "title": "单链表倒数第 k 个结点",
+   "tag": "两遍扫描",
+   "stem": "已知一个带有表头结点的单链表，结点结构为 |data |link |。只给出头指针 list。在不改变链表的前提下，设计一个尽可能高效的算法，查找链表中倒数第 k 个结点（k 为正整数）。查找成功则输出该结点 data 域的值并返回1；否则只返回0。",
+   "reqs": [
+    "1. 描述算法的基本设计思想。",
+    "2. 描述算法的详细实现步骤。",
+    "3. 用C、C++ 或Java 描述算法，关键处给出简要注释。"
+   ],
+   "modules": "B1 Length 求表长（p. 5） B2 GetElem 取第i 个结点（p. 5）",
+   "idea": "倒数第 k 个结点就是正数第 n - k + 1 个结点（n 为表长）。先用B1 求表长 n；若 k ≤ 0 或 k > n则查找失败；否则用B2 取第 n - k + 1 个结点并输出。",
+   "steps": "1. 调用 Length(list) 得到表长 n。\n2. 若 k ≤ 0 或 k > n，返回0。\n3. 调用 GetElem(list, n-k+1) 得到目标结点 p。\n4. 输出 p->data，返回1。\n（模块中的 next 换成本题的 link）",
+   "code": "typedef struct Node {\n    int data;\n    struct Node *link;\n} Node;\n\n/* 模块B1 Length、B2 GetElem 写在这里 */\n\nint FindKthFromEnd(Node *list, int k) {\n    int n = Length(list);          /* 第一遍：求表长 */\n    Node *p;\n    if (k <= 0 || k > n) return 0;        /* k 不合法或大于表长 */\n    p = GetElem(list, n - k + 1);         /* 第二遍：正数第n-k+1 个 */\n    printf(\"%d\\n\", p->data);\n    return 1;\n}",
+   "complexity": "时间 O(n)（扫描两遍），空间 O(1)。",
+   "optimal": "暴力解的问题是要扫描两遍。把“先数长度、再走 n - k 步”合并成一遍：用两个指针 p、q，让 p 先走 k 步，与 q 拉开 k 的距离，之后两指针同步前进；p 走到空时，q 恰好停在倒数第 k 个结点。 p 先走的过程中若提前遇到空，说明 k 大于表长。时间仍为 O(n) 但只扫描一遍，空间O(1)，这是满分写法。",
+   "kind": "链表",
+   "img": "cs408_code/2009/q.webp"
+  },
+  {
+   "year": 2010,
+   "no": 42,
+   "title": "数组循环左移 p 位",
+   "tag": "辅助数组",
+   "stem": "设 n (n > 1) 个整数存放在一维数组 R 中。设计一个时间和空间都尽可能高效的算法，将 R 中的序列循环左移 p (0 < p < n) 个位置，即把\n(x0, x1, . . . , xn-1) 变为 (xp, xp+1, . . . , xn-1, x0, x1, . . . , xp-1).",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C、C++ 或Java 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "A10 辅助数组（p. 5）",
+   "idea": "循环左移 p 位后，新位置 i 上的元素是原来的 R[(i + p) mod n]。用A10 申请一个长度为 n 的辅助数组 B，按这个下标关系填满 B，再把 B 拷回 R。",
+   "steps": "",
+   "code": "#include <stdlib.h>\n\nvoid LeftShift(int R[], int n, int p) {\n    int i;\n    int *B = (int *)malloc(n * sizeof(int));   /* A10：辅助数组 */\n    for (i = 0; i < n; i++)\n        B[i] = R[(i + p) % n];   /* 新位置i 放原来的第(i+p)%n 个 */\n    for (i = 0; i < n; i++)\n        R[i] = B[i];          /* 拷回原数组 */\n    free(B);\n}",
+   "complexity": "时间 O(n)，空间 O(n)。另一种暴力：每次把整个数组左移1 位，重复 p 次，时间 O(np)、空间 O(1)。两种暴力分别在空间或时间上不达标。",
+   "optimal": "目标是把空间降到 O(1) 同时保持 O(n) 时间。把数组看成两段 A = R[0..p -1]、B = R[p..n -1]，要把 AB 变成 BA。利用 (A-1B-1)-1= BA：先逆置前 p 个元素，再逆置后 n - p 个元素，最后整体逆置。写一个逆置区间 [from, to] 的函数调用三次即可，只需一个临时变量。注意三次的区间端点（p - 1 与 p）和顺序。",
+   "kind": "顺序表",
+   "img": "cs408_code/2010/q.webp"
+  },
+  {
+   "year": 2011,
+   "no": 42,
+   "title": "两个等长升序序列的中位数",
+   "tag": "归并后取中间",
+   "stem": "一个长度为 L (L ≥ 1) 的升序序列 S，处在第 ⌈L/2⌉ 个位置的数称为 S 的中位数。例如 S1=(11, 13, 15, 17, 19) 的中位数是15。两个序列的中位数是它们全部元素升序合并后的中位数。例如S2= (2, 4, 6, 8, 20) 时，S1和 S2的中位数是11。现有两个等长升序序列 A 和 B，设计时间和空间都尽可能高效的算法，找出 A 和 B 的中位数。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C、C++ 或Java 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "A5 Merge 二路归并（p. 4） A10 辅助数组（p. 5）",
+   "idea": "两个序列共 2L 个元素，合并后的中位数是第 ⌈2L/2⌉ = L 个，即下标 L -1。用A10 申请长度 2L的数组 C，用A5 把 A、B 归并到 C，返回 C[L - 1]。",
+   "steps": "",
+   "code": "#include <stdlib.h>\n\n/* 模块A5 Merge 写在这里 */\n\nint M_Search(int A[], int B[], int L) {\n    int mid;\n    int *C = (int *)malloc(2 * L * sizeof(int));   /* A10 */\n    Merge(A, L, B, L, C);          /* A5：归并 */\n    mid = C[L - 1];          /* 第L 个元素 */\n    free(C);\n    return mid;\n}",
+   "complexity": "时间 O(L)，空间 O(L)。",
+   "optimal": "：不需要真的存下合并结果。只做“合并的比较”，每次取较小者并计数，数到第 L 个时\n返回，空间降到 O(1)，时间仍是 O(L)。\n：每轮比较两序列当前区间的中位数 a、b。 a = b 时即为答案；a < b 时中位数不\n可能在 A 的较小一半、也不可能在 B 的较大一半，两边各舍弃 的一段； a > b 时对称处理。区间长度为偶数时，为了舍弃等长，较小一侧要连同自身中位数一起舍掉。重复直到两区间都只剩一个元素，取较小者。时间 O(log L)，空间 O(1)。",
+   "kind": "顺序表",
+   "img": "cs408_code/2011/q.webp"
+  },
+  {
+   "year": 2012,
+   "no": 42,
+   "title": "两个单链表的共同后缀",
+   "tag": "双重循环比地址",
+   "stem": "假定用带头结点的单链表保存单词。两个单词若有相同后缀，则共享这段后缀的存储空间。例如“loading” 和“being” 从字符 i 开始共用后面的结点。str1、str2 分别指向两个单词所在单链表的头结点，结点结构为 |data |next |。设计时间上尽可能高效的算法，找出共同后缀的起始结点（图中 i 所在结点）。\nstr1 l o a d\ni n g ∧\nstr2 b e",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C、C++ 或Java 描述，关键处给出注释。",
+    "3. 说明时间复杂度。"
+   ],
+   "modules": "E1 枚举（p. 10）",
+   "idea": "共同后缀是 ，所以要比较结点地址而不是字符。套用E1 的双重循环：对 str1 中的每个结点 p，扫描整条 str2，看是否有结点 q == p。按 str1 的顺序第一个找到的就是共同后缀的起点。",
+   "steps": "",
+   "code": "typedef struct LNode {\n    char data;\n    struct LNode *next;\n} LNode;\n\nLNode *FindCommon(LNode *str1, LNode *str2) {\n    LNode *p, *q;\n    for (p = str1->next; p != NULL; p = p->next)       /* 枚举str1 的结点 */\n        for (q = str2->next; q != NULL; q = q->next)   /* 在str2 中找同一结点 */\n            if (p == q) return p;      /* 比较地址，第一个相同即为起点 */\n    return NULL;          /* 没有共同后缀 */\n}",
+   "complexity": "设两链长为 m、n，时间 O(mn)，空间 O(1)。",
+   "optimal": "共同后缀之后两链完全重合，所以两链 后会同时到达起点。先各扫一遍求出长度m、n；让长链的指针先走 |m - n| 步，使两指针到表尾的距离相等；然后两指针同步后移，第一次 p == q 处就是起点，走到空仍未相等则无共同后缀。时间 O(m + n)，空间 O(1)。",
+   "kind": "通用套路",
+   "img": "cs408_code/2012/q.webp"
+  },
+  {
+   "year": 2013,
+   "no": 41,
+   "title": "主元素",
+   "tag": "逐个计数",
+   "stem": "已知整数序列 A = (a0, a1, . . . , an-1)，其中 0 ≤ ai< n。若某个值 x 在 A 中出现次数 m > n/2，则称 x 为 A 的主元素。例如 (0, 5, 5, 3, 5, 7, 5, 5) 的主元素是5；(0, 5, 5, 3, 5, 1, 5, 7) 没有主元素。n 个元素存在一维数组中。设计尽可能高效的算法找出主元素：存在则输出该元素，否则输出-1。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C、C++ 或Java 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "A6 Count 统计次数（p. 4） E1 枚举（p. 10）",
+   "idea": "枚举每个元素 A[i]，用A6 数出它在整个数组中出现的次数；一旦某个值的次数超过 n/2，它就是主元素。所有元素都检查完仍没有，返回 -1。",
+   "steps": "",
+   "code": "/* 模块A6 Count 写在这里 */\n\nint Majority(int A[], int n) {\n    int i;\n    for (i = 0; i < n; i++)          /* 枚举候选 */\n        if (Count(A, n, A[i]) > n / 2)       /* A6：统计次数 */\n            return A[i];          /* 超过一半即为主元素 */\n    return -1;          /* 不存在主元素 */\n}",
+   "complexity": "外层 n 次，每次A6 扫描 O(n)，时间 O(n2)，空间 O(1)。",
+   "optimal": "：题目给了 0 ≤ ai< n，开长度为 n 的计数数组，一趟统计、一趟找次\n数 > n/2 的值，时间 O(n)、空间 O(n)。\n：摩尔投票。主元素多于一半，与其他元素两两抵消后一定留下。维护候选值和\n计数：遇相同加1，遇不同减1，计数为0 时换当前元素为候选。扫完后再扫一遍 候选的实际次数是否 > n/2（候选不一定真是主元素）。时间 O(n)，空间 O(1)。",
+   "kind": "顺序表",
+   "img": "cs408_code/2013/q.webp"
+  },
+  {
+   "year": 2014,
+   "no": 41,
+   "title": "二叉树的带权路径长度 WPL",
+   "tag": "先序递归带深度",
+   "stem": "二叉树的带权路径长度（WPL）是二叉树中所有叶结点的带权路径长度之和。给定二叉树 T，采用二叉链表存储。叶结点的 weight 域保存该结点的非负权值，root 指向根。设计求 T 的WPL的算法。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 给出二叉树结点的数据类型定义。",
+    "3. 根据设计思想，用C 或C++ 描述算法，关键处给出注释。"
+   ],
+   "modules": "C2 DepthOrder 带深度遍历（p. 7）",
+   "idea": "叶结点的带权路径长度= 权值 × 叶到根的边数（根深度为0）。套用C2 带深度的先序遍历，把visit 改成：若当前结点是叶子，就把 weight * depth 累加到全局变量 wpl。",
+   "steps": "",
+   "code": "typedef struct BiTNode {\n    int weight;          /* 叶结点的权值 */\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\nint wpl;          /* 累加结果 */\n\nvoid DepthOrder(BiTree T, int depth) {  /* C2 模板 */\n    if (T == NULL) return;\n    if (T->lchild == NULL && T->rchild == NULL)\n        wpl += T->weight * depth;       /* visit：叶结点累加权值x 深度 */\n    DepthOrder(T->lchild, depth + 1);\n    DepthOrder(T->rchild, depth + 1);\n}\n\nint WPL(BiTree root) {\n    wpl = 0;\n    DepthOrder(root, 0);          /* 根的深度为0 */\n    return wpl;\n}",
+   "complexity": "每个结点访问一次，时间 O(n)；递归栈空间 O(h)，h 为树高。",
+   "optimal": "这题的直接写法已经是最优阶：每个结点至少要看一次，时间不可能低于 O(n)。得分关键不在优化，而在细节：深度从0 开始数（数的是边数）、只累加叶结点、空树返回0。也可以改写成层次遍历：用队列逐层处理，记录当前层号，出队遇到叶结点就累加权值 × 层号，时间同为O(n)，空间是队列的最大宽度。两种写法任选其一。",
+   "kind": "二叉树",
+   "img": "cs408_code/2014/q.webp"
+  },
+  {
+   "year": 2015,
+   "no": 41,
+   "title": "删除绝对值重复的结点",
+   "tag": "逐个往后删",
+   "stem": "用单链表保存 m 个整数，结点结构为 |data |next |，且 |data| ≤ n（n 为正整数）。设计时间复杂度尽可能高效的算法：对于链表中data 绝对值相等的结点，只保留第一次出现的结点，删除其余绝对值相等的结点。例如链表为 21 →-15 →-15 →-7 → 15，删除后为 21 →-15 →-7。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 给出单链表结点的数据类型定义。",
+    "3. 用C 或C++ 描述算法，关键处给出注释。",
+    "4. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "B3 DeleteNext 删除后继（p. 5） E1 枚举（p. 10）",
+   "idea": "链表带头结点 h。双重循环：外层依次取每个保留下来的结点 p；内层用前驱指针 pre 扫描 p 之后的结点，遇到绝对值与 p->data 相同的，用B3 删除 pre 的后继。这样每个绝对值只留下最先出现的那个。",
+   "steps": "",
+   "code": "#include <stdlib.h>\n\ntypedef struct LNode {\n    int data;\n    struct LNode *next;\n} LNode, *LinkList;\n\n/* 模块B3 DeleteNext 写在这里 */\n\nvoid DelAbsDup(LinkList h) {\n    LNode *p, *pre;\n    for (p = h->next; p != NULL; p = p->next) {\n        pre = p;          /* 检查p 之后的结点 */\n        while (pre->next != NULL) {\n            if (abs(pre->next->data) == abs(p->data))\n                DeleteNext(pre);          /* B3：删重复结点，pre 不动 */\n            else\n                pre = pre->next;          /* 不重复，继续后移 */\n        }\n    }\n}",
+   "complexity": "时间 O(m2)，空间 O(1)。",
+   "optimal": "题目给了 |data| ≤ n，提示用 。开长度为 n + 1 的标志数组并清零，一趟扫描链表（用前驱指针 pre 方便删除）：若 |data| 的标志为0，置1 并保留该结点；若已为1，删除该结点。时间 O(m)，空间 O(n)。这是本题标准答案，注意删除时 pre 不后移。",
+   "kind": "链表",
+   "img": "cs408_code/2015/q.webp"
+  },
+  {
+   "year": 2016,
+   "no": 43,
+   "title": "集合划分",
+   "tag": "排序后对半分",
+   "stem": "已知由 n (n ≥ 2) 个正整数构成的集合 A = {ak| 0 ≤ k < n}，把它划分成两个不相交的子集 A1和 A2，元素个数分别是 n1 和 n2，元素之和分别是 S1 和 S2。设计一个尽可能高效的划分算法，使 |n1 - n2| 最小，且 |S1 - S2| 最大。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "A2 SelectSort 选择排序（p. 3） A8 Sum 区间求和（p. 4）",
+   "idea": "|n1 - n2| 最小，两个子集大小只能是 ⌊n/2⌋ 和 ⌈n/2⌉。大小确定后，要使和的差最大，就让 A1 取最小的 ⌊n/2⌋ 个数，A2取其余较大的数。所以先用A2 升序排序，再用A8 分别求前 ⌊n/2⌋ 个和其余元素的和。",
+   "steps": "",
+   "code": "/* 模块A1 Swap、A2 SelectSort、A8 Sum 写在这里 */\n\nint SetPartition(int A[], int n) {\n    int s1, s2;\n    SelectSort(A, n);          /* A2：升序排序 */\n    s1 = Sum(A, 0, n / 2 - 1);        /* A8：较小的n/2 个 */\n    s2 = Sum(A, n / 2, n - 1);        /* A8：其余较大的 */\n    return s2 - s1;          /* 最大的|S1 - S2| */\n}",
+   "complexity": "时间 O(n2)（换成A3 快速排序可到 O(n log n)），空间 O(1)。",
+   "optimal": "我们只需要“较小的一半”和“较大的一半”，两半 是否有序无所谓，所以不必全排序。借用快速排序的划分：选枢轴把当前区间分成两部分，若枢轴最终位置恰为 ⌊n/2⌋ 就停止；若在它左边，只对右半继续划分；在右边则只对左半继续划分（每次只进入一侧）。结束后 A[0..n/2-1] 都不大于 A[n/2..n-1]，分别求和即可。平均时间 O(n)，空间 O(1)。",
+   "kind": "顺序表",
+   "img": "cs408_code/2016/q.webp"
+  },
+  {
+   "year": 2017,
+   "no": 41,
+   "title": "表达式树转中缀表达式",
+   "tag": "中序遍历加括号",
+   "stem": "设计一个算法，把给定的表达式树（二叉树）转换成等价的中缀表达式并输出，用括号反映运算次序。例如下面两棵树：\n∗ +\n+ ∗ ∗ -\na b c - a b -\nd c d\n表达式树1 表达式树2\n输出分别为 (a+b)*(c*(-d)) 和 (a*b)+(-(c-d))。结点定义：\nnode {\ndata[10]; /* 操作数或操作符 */\nnode *left, *right;\n} BTree;",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述算法，关键处给出注释。"
+   ],
+   "modules": "C1 中序遍历模板（p. 7）",
+   "idea": "表达式树的中序序列就是不带括号的中缀式。在C1 中序模板上改：叶结点（操作数）直接输出；分支结点（操作符）在“左子树、根、右子树”前后各输出一个括号。根结点和叶结点不加括号，用参数 deep 记录深度来区分根。只有右孩子的结点是一元负号，左子树为空，自然输出成 (-d)。",
+   "steps": "",
+   "code": "#include <stdio.h>\n\nvoid BtreeToExp(BTree *root, int deep) {   /* C1 中序模板+ 括号 */\n    if (root == NULL) return;\n    if (root->left == NULL && root->right == NULL) {\n        printf(\"%s\", root->data);          /* 叶结点：操作数 */\n    } else {\n        if (deep > 1) printf(\"(\");         /* 非根的操作符加括号 */\n        BtreeToExp(root->left, deep + 1);  /* 左 */\n        printf(\"%s\", root->data);          /* 根：操作符 */\n        BtreeToExp(root->right, deep + 1); /* 右 */\n        if (deep > 1) printf(\")\");\n    }\n}\n\nvoid BtreeToE(BTree *root) {\n    BtreeToExp(root, 1);          /* 根的深度为1 */\n}",
+   "complexity": "时间 O(n)，递归栈空间 O(h)。",
+   "optimal": "更“暴力”的写法是对 操作符结点都加括号（包括根），逻辑最简单，但输出会在最外层多一对括号，与题目示例不一致，可能被扣细节分。上面用 deep 去掉根的括号，就是标准答案，时间已经是 O(n) 最优，不需要再优化。要点：叶子不加括号、根不加括号、一元运算符靠“左子树为空”自然处理。",
+   "kind": "二叉树",
+   "img": "cs408_code/2017/q.webp"
+  },
+  {
+   "year": 2018,
+   "no": 41,
+   "title": "数组中未出现的最小正整数",
+   "tag": "从1 开始逐个试",
+   "stem": "给定一个含 n (n ≥ 1) 个整数的数组，设计时间上尽可能高效的算法，找出数组中没有出现的最小正整数。例如 {-5, 3, 2, 3} 的答案是1，{1, 2, 3} 的答案是4。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "E2 试值法（p. 10） A7 Find 顺序查找（p. 4）",
+   "idea": "n 个数最多占满 1 ∼ n，所以答案一定在 1 ∼ n + 1 之间。套用E2 试值法：从 k = 1 开始依次尝试，用A7 在数组中查找 k；第一个找不到的 k 就是答案； 1 ∼ n 都找到则答案为 n + 1。",
+   "steps": "",
+   "code": "/* 模块A7 Find 写在这里 */\n\nint FindMissMin(int A[], int n) {\n    int k;\n    for (k = 1; k <= n; k++)          /* E2：依次尝试1..n */\n        if (Find(A, n, k) == -1)         /* A7：k 没出现 */\n            return k;\n    return n + 1;          /* 1..n 全部出现 */\n}",
+   "complexity": "时间 O(n2)，空间 O(1)。",
+   "optimal": "：以空间换时间。开长度为 n 的标记数组 B 并清零；扫描 A，若 1 ≤ A[i] ≤\nn 就令 B[A[i] - 1] = 1（其他值直接忽略）；再从头找第一个 B[i] = 0 的位置，答案为 i + 1；全为1 则答案为 n + 1。时间 O(n)，空间 O(n)。\n：把数组自身当哈希表，把在 1 ∼ n 内的 A[i] 交换到下标 A[i] - 1 处（用while\n反复交换，目标位置已是正确值时停止，防止死循环），然后找第一个 A[i]̸ = i + 1 的位置。时间 O(n)，空间 O(1)。",
+   "kind": "通用套路",
+   "img": "cs408_code/2018/q.webp"
+  },
+  {
+   "year": 2019,
+   "no": 41,
+   "title": "单链表重排",
+   "tag": "反复摘尾结点",
+   "stem": "线性表 L = (a1, a2, . . . , an) 用带头结点的单链表保存：\nnode {\ndata;\nnode *next;\n} NODE;设计空间复杂度为 O(1)、时间上尽可能高效的算法，把各结点重排为\nL^′= (a1, an, a2, an-1, a3, an-2, . . . ).",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。",
+    "3. 说明时间复杂度。"
+   ],
+   "modules": "B5 RemoveTail 摘尾结点（p. 6） B4 InsertAfter 插入（p. 5）",
+   "idea": "指针 p 从 a1开始。只要 p 后面还有至少两个结点，就用B5 摘下当前链表的尾结点，再用B4 把它插到 p 之后，然后 p 跳到被插入结点的下一个（即原来 p 的后继），重复。例：1, 2, 3, 4, 5 →1, 5, 2, 3, 4 → 1, 5, 2, 4, 3。只用指针，满足 O(1) 空间。（模块中的 LNode 换成本题的 NODE）",
+   "steps": "",
+   "code": "/* 模块B4 InsertAfter、B5 RemoveTail 写在这里 */\n\nvoid Rearrange(NODE *head) {\n    NODE *p = head->next, *last;\n    while (p != NULL && p->next != NULL && p->next->next != NULL) {\n        last = RemoveTail(head);         /* B5：摘下尾结点 */\n        InsertAfter(p, last);          /* B4：插到p 之后 */\n        p = last->next;          /* 跳到下一个原顺序结点 */\n    }\n}",
+   "complexity": "每轮B5 找尾要 O(n)，共约 n/2 轮，时间 O(n2)；空间 O(1)。（另一种暴力：把结点指针存入长度 n 的数组后按新顺序重连，时间 O(n)，但空间 O(n)，\n，不推荐。）",
+   "optimal": "暴力解慢在每轮都从头找尾。后半段的结点是按“从尾到头”的顺序被取出的，所以可以一次性把后半段 ，就能按顺序拿到 an, an-1, . . . ：\n1. 快慢指针找中点（慢走1 步、快走2 步），把链表断成前后两半；\n2. 原地逆置后半段（头插法或三指针）；\n3. 把逆置后的后半段结点交替插入前半段。\n三步各 O(n)，总时间 O(n)，空间 O(1)。注意断开时把前半段尾结点的 next 置空。",
+   "kind": "链表",
+   "img": "cs408_code/2019/q.webp"
+  },
+  {
+   "year": 2020,
+   "no": 41,
+   "title": "三元组的最小距离",
+   "tag": "三重循环枚举",
+   "stem": "定义三元组 (a, b, c)（a、b、c 均为正数）的距离\nD = |a - b| + |b - c| + |c - a|.\n给定三个非空整数集合 S1、S2、S3，分别按升序存在三个数组中。设计尽可能高效的算法，求所有三元组 (a, b, c)（a ∈ S1, b ∈ S2, c ∈ S3）中的最小距离。例如 S1= {-1, 0, 9}，S2= {-25, -10, 10, 11}，S3= {2, 9, 17, 30, 41}，最小距离为2，对应三元组 (9, 10, 9)。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "E1 枚举求最值（p. 10） E3 Abs（p. 10）",
+   "idea": "套用E1：三重循环枚举所有三元组 (S1[i], S2[j], S3[k])，按定义用 abs 计算距离 D，打擂台记录最小值。",
+   "steps": "",
+   "code": "#include <stdlib.h>\n#include <limits.h>\n\nint FindMinTrip(int A[], int n, int B[], int m, int C[], int p) {\n    int i, j, k, D, Dmin = INT_MAX;          /* E1：求最小，初值取最大 */\n    for (i = 0; i < n; i++)\n        for (j = 0; j < m; j++)\n            for (k = 0; k < p; k++) {\n                D = abs(A[i] - B[j]) + abs(B[j] - C[k]) + abs(C[k] - A[i]);\n                if (D < Dmin) Dmin = D;      /* 打擂台 */\n            }\n    return Dmin;\n}",
+   "complexity": "时间 O(nmp)，空间 O(1)。",
+   "optimal": "：把三个数排好序后可得 D = 2 (max - min)，即只需让三个数中的最大值与最小值尽\n量接近。\n：三个数组各设一个下标，初始都指向首元素。每轮计算当前距离并更新最小值，然后\n把 所在数组的下标后移一位（移动最大值或中间值只会让差变大或不变，只有抬高最小值才可能缩小差）。任一数组走到末尾即结束。时间 O(n + m + p)，空间 O(1)。",
+   "kind": "通用套路",
+   "img": "cs408_code/2020/q.webp"
+  },
+  {
+   "year": 2021,
+   "no": 41,
+   "title": "判断是否存在 EL 路径",
+   "tag": "逐个顶点求度",
+   "stem": "已知无向连通图 G 由顶点集 V 和边集 E 组成，|E| > 0。当 G 中度为奇数的顶点个数是不超过2 的偶数时， G 存在一条包含所有边、长度为 |E| 的路径（称为EL 路径）。图采用邻接矩阵存储：\n{\nnumVertices, numEdges;VerticesList[MAXV];Edge[MAXV][MAXV];\n} MGraph;设计算法 int IsExistEL(MGraph G)：存在EL 路径返回1，否则返回0。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "D1 OutDegree 求度（p. 9）",
+   "idea": "题目已给出判定条件，只要数出奇度顶点个数，判断是否为0 或2。无向图中顶点 i 的度= 第 i行非0 元素个数，直接调用D1 的 OutDegree。",
+   "steps": "",
+   "code": "/* 模块D1 OutDegree 写在这里 */\n\nint IsExistEL(MGraph G) {\n    int i, count = 0;\n    for (i = 0; i < G.numVertices; i++)\n        if (OutDegree(G, i) % 2 != 0)    /* D1：无向图的度= 行中非0 个数 */\n            count++;          /* 奇度顶点计数 */\n    if (count == 0 || count == 2) return 1;\n    return 0;\n}",
+   "complexity": "n 个顶点各扫一行，时间 O(n2)，空间 O(1)。",
+   "optimal": "邻接矩阵存储下，求所有顶点的度必须看遍整个矩阵，O(n2) 已是最优阶，这个“暴力解”就是满分答案。可做的小改进：奇度顶点数一旦超过2 就提前返回0。得分细节：用“非0 即有边”计数，不要把矩阵元素直接累加（带权图会出错）；不需要真的去找路径，也不需要再判连通（题目已保证）。若改用邻接表，时间可到 O(n + e)。",
+   "kind": "图",
+   "img": "cs408_code/2021/q.webp"
+  },
+  {
+   "year": 2022,
+   "no": 41,
+   "title": "顺序存储的二叉树是否为二叉搜索树",
+   "tag": "中序存数组再检查",
+   "stem": "非空二叉树 T 的结点值都是正整数，用顺序存储保存：\n{\nSqBiTNode[MAX_SIZE]; /* 不存在的结点用-1 表示 */ElemNum; /* 实际占用的元素个数 */\n} SqBiTree;下标0 是根，下标 i 的左孩子是 2i + 1，右孩子是 2i + 2。例如：\n下标 0 1 2 3 4 5 6 7 8 9 10T1（ElemNum = 10） 40 25 60 -1 30 -1 80 -1 -1 27T2（ElemNum = 11） 40 50 60 -1 30 -1 -1 -1 -1 -1 35\nT1：中序25, 27, 30, 40, 60, 80 T2：中序50, 30, 35, 40, 60\nT1是二叉搜索树，T2不是。设计尽可能高效的算法，是二叉搜索树返回true，否则返回false。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。"
+   ],
+   "modules": "C5 顺序存储树的中序（p. 8） A9 IsStrictInc 判递增（p. 4）",
+   "idea": "二叉搜索树的中序序列严格递增。先用C5 按下标关系把顺序存储的树的中序序列存入辅助数组（下标越界或值为 -1 视为空），再用A9 检查辅助数组是否严格递增。",
+   "steps": "",
+   "code": "#include <stdbool.h>\n\n/* 模块C5 SqInOrderToArray、A9 IsStrictInc 写在这里 */\n\nbool IsBST(SqBiTree T) {\n    int buf[MAX_SIZE], len = 0;\n    SqInOrderToArray(T.SqBiTNode, T.ElemNum, 0, buf, &len);  /* C5 */\n    return IsStrictInc(buf, len);          /* A9 */\n}",
+   "complexity": "时间 O(n)，空间 O(n)（辅助数组）+ 递归栈 O(h)。",
+   "optimal": "判断“严格递增”只需要比较相邻两个值，没必要把整个中序序列存下来。中序遍历时只保存一个变量 prev（上一个访问的结点值，初始可设为0 或用标志表示“还没有前驱”，因为结点值都是正整数），每访问一个结点就和 prev 比较，若不大于 prev 立即返回false 并逐层退出。时间O(n)，额外空间降为递归栈 O(h)。易错点：-1 是空结点不参与比较；相等也不算二叉搜索树；下标要小于 ElemNum。",
+   "kind": "二叉树",
+   "img": "cs408_code/2022/q.webp"
+  },
+  {
+   "year": 2023,
+   "no": 41,
+   "title": "输出 K 顶点",
+   "tag": "逐个顶点比较出入度",
+   "stem": "有向图 G 采用邻接矩阵存储：\n{\nnumVertices, numEdges;VerticesList[MAXV];Edge[MAXV][MAXV]; /* Edge[i][j] 非0 表示有向边<i, j> */\n} MGraph;出度大于入度的顶点称为K 顶点。设计算法 int printVertices(MGraph G)，输出 G 中所有K 顶点，并返回K 顶点的个数。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。"
+   ],
+   "modules": "D1 OutDegree / InDegree（p. 9）",
+   "idea": "对每个顶点 i，用D1 求出度（第 i 行非0 个数）和入度（第 i 列非0 个数）。出度大于入度则输出 VerticesList[i] 并计数，最后返回计数。",
+   "steps": "",
+   "code": "#include <stdio.h>\n\n/* 模块D1 OutDegree、InDegree 写在这里 */\n\nint printVertices(MGraph G) {\n    int i, count = 0;\n    for (i = 0; i < G.numVertices; i++)\n        if (OutDegree(G, i) > InDegree(G, i)) {   /* D1：K 顶点 */\n            printf(\"%c \", G.VerticesList[i]);\n            count++;\n        }\n    return count;\n}",
+   "complexity": "每个顶点扫一行一列，时间 O(n2)，空间 O(1)。",
+   "optimal": "邻接矩阵下要知道所有顶点的出入度，必须看遍 n2个元素，O(n2) 已是最优阶，上面就是满分答案。另一种等价写法：开 in[]、out[] 两个数组，整个矩阵只扫一遍，遇到 Edge[i][j] 非0 就out[i]++、in[j]++，最后统一比较；时间仍 O(n2)，空间 O(n)，常数稍小。注意按“非0”判断有边，并且既要输出又要返回个数。",
+   "kind": "图",
+   "img": "cs408_code/2023/q.webp"
+  },
+  {
+   "year": 2024,
+   "no": 41,
+   "title": "判断有向图的拓扑序列是否唯一",
+   "tag": "",
+   "stem": "有向图 G 采用邻接矩阵存储：\n{\nnumVertices, numEdges;verticesList[MAXV];Edge[MAXV][MAXV];\n} MGraph;设计算法 int uniquely(MGraph G)：若 G 存在唯一的拓扑序列，返回1，否则返回0。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。"
+   ],
+   "modules": "D2 CalcInDegree 求入度（p. 9）",
+   "idea": "按拓扑排序的过程模拟，不用队列：先用D2 求出所有顶点的入度。共进行 n 步，每步扫描全部顶点，数出“未输出且入度为0”的顶点个数：个数为0，说明有环（不存在拓扑序列）；个数大于1，说明这一步有多种选择（不唯一），都返回0。个数恰为1 时输出它，并把它所有后继的入度减1。n 步都顺利完成则返回1。",
+   "steps": "",
+   "code": "/* 模块D2 CalcInDegree 写在这里 */\n\nint uniquely(MGraph G) {\n    int n = G.numVertices, i, j, step, cnt, v;\n    int indeg[MAXV], visited[MAXV];\n    CalcInDegree(G, indeg);          /* D2：求所有入度 */\n    for (i = 0; i < n; i++) visited[i] = 0;\n    for (step = 0; step < n; step++) {\n        cnt = 0; v = -1;\n        for (i = 0; i < n; i++)          /* 找未输出且入度为0 的顶点 */\n            if (!visited[i] && indeg[i] == 0) { cnt++; v = i; }\n        if (cnt != 1) return 0;   /* 0 个：有环；多于1 个：不唯一 */\n        visited[v] = 1;          /* 输出v */\n        for (j = 0; j < n; j++)   /* 删去v 的出边 */\n            if (G.Edge[v][j] != 0) indeg[j]--;\n    }\n    return 1;\n}",
+   "complexity": "D2 求入度 O(n2)，n 步每步 O(n)，总时间 O(n2)；空间 O(n)。",
+   "optimal": "标准写法是Kahn 算法：入度为0 的顶点入队，每步出队一个、更新后继入度、新的入度为0 的顶点入队；唯一性判断改为“每步开始时队列中 只有1 个顶点”，否则返回0；最后输出个数不足 n 则有环返回0。队列省掉了每步扫描全部顶点的开销。在邻接矩阵下，删边本身就要扫一行，所以总时间仍为 O(n2)；若用邻接表存储，可降为 O(n + e)。暴力版与最优版在矩阵上同阶，考场上写哪个都能拿分。",
+   "kind": "图",
+   "img": "cs408_code/2024/q.webp"
+  },
+  {
+   "year": 2025,
+   "no": 41,
+   "title": "每个元素与右侧（含自身）乘积的最大值",
+   "tag": "双重循环",
+   "stem": "有两个长度均为 n 的一维整型数组 A 和 res。对 A 中每个元素 A[i]，计算 A[i] 与 A[j] (i ≤ j ≤n - 1) 乘积的最大值，存入 res[i]。例如 A = {1, 4, -9, 6} 时，res = {6, 24, 81, 36}。设计时间和空间都尽可能高效的算法 void calMulMax(int A[], int res[], int n)。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述，关键处给出注释。",
+    "3. 说明时间复杂度和空间复杂度。"
+   ],
+   "modules": "E1 枚举求最值（p. 10） E3 Max（p. 10）",
+   "idea": "按定义直接算，套用E1：对每个 i，枚举所有 j (i ≤ j ≤ n - 1)，用 Max 打擂台求 A[i] × A[j] 的最大值，存入 res[i]。 j = i 时乘积为 A[i]2，作为初值。",
+   "steps": "",
+   "code": "/* 模块E3 Max 写在这里 */\n\nvoid calMulMax(int A[], int res[], int n) {\n    int i, j, mx;\n    for (i = 0; i < n; i++) {\n        mx = A[i] * A[i];          /* j = i 的情况作初值 */\n        for (j = i + 1; j < n; j++)\n            mx = Max(mx, A[i] * A[j]);     /* E1 + E3：打擂台 */\n        res[i] = mx;\n    }\n}",
+   "complexity": "时间 O(n2)，空间 O(1)。",
+   "optimal": "固定 A[i] 后，乘积最大的 A[j] 只有两种可能： A[i] ≥ 0 时取后缀 A[i..n - 1] 的 ；A[i] < 0时取后缀的 （负负得正）。所以不必每次扫描右侧： 扫描，用两个变量维护当前后缀的最大值和最小值（先用 A[i] 更新这两个变量，再计算 res[i]），每个位置 O(1) 得出结果。时间 O(n)，空间 O(1)（res 是题目给的输出数组，不算额外空间）。",
+   "kind": "通用套路",
+   "img": "cs408_code/2025/q.webp"
+  },
+  {
+   "year": 2026,
+   "no": 41,
+   "title": "二叉搜索树中与 K 绝对差最小的结点",
+   "tag": "中序存数组再扫描",
+   "stem": "二叉搜索树用二叉链表存储：\nBSTNode {\ndata;\nBSTNode *left, *right;\n} BSTNode, *BTNode;给定二叉搜索树 T 和整数 K，找出树中关键字与 K 之差的绝对值最小的所有结点，输出这个绝对值以及相应结点的关键字。",
+   "reqs": [
+    "1. 给出算法的基本设计思想。",
+    "2. 用C 或C++ 描述算法。"
+   ],
+   "modules": "C4 InOrderToArray 中序存数组（p. 8） E1 打擂台（p. 10） E3 Abs（p. 10）",
+   "idea": "先用C4 把整棵树的关键字按中序存入数组 buf（二叉搜索树中序为升序），问题就变成数组上的问题：第一遍扫描数组，用E1 打擂台求出最小的 |buf[i] - K|；第二遍扫描，输出所有差等于最小值的关键字。可能有两个结点并列（一个比 K 小、一个比 K 大且差相等），第二遍会把它们都输出。（模块C4 中的 lchild/rchild 换成本题的 left/right）",
+   "steps": "",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <limits.h>\n#define MAXN 1000\n\n/* 模块C4 InOrderToArray 写在这里 */\n\nvoid Solve(BTNode T, int K) {\n    int buf[MAXN], len = 0, i, minDiff = INT_MAX;\n    InOrderToArray(T, buf, &len);          /* C4：中序存入数组 */\n    for (i = 0; i < len; i++)          /* E1：求最小绝对差 */\n        if (abs(buf[i] - K) < minDiff) minDiff = abs(buf[i] - K);\n    printf(\"min |data-K|= %d\\nnodes: \", minDiff);\n    for (i = 0; i < len; i++)          /* 输出达到最小差的结点 */\n        if (abs(buf[i] - K) == minDiff) printf(\"%d \", buf[i]);\n    printf(\"\\n\");\n}",
+   "complexity": "时间 O(n)，空间 O(n)（数组）+ 递归栈 O(h)。",
+   "optimal": "利用二叉搜索树的有序性：与 K 最接近的关键字只可能是 K 本身，或 K 的前驱（小于 K 的最大值）与后继（大于 K 的最小值）。它们都在 K 上：当前结点小于 K 时它是候选前驱，向右走；大于 K 时它是候选后继，向左走；等于 K 时差为0，直接得到答案。走到空后比较前驱、后继与 K 的差，取较小者；两者相等就两个都输出。时间 O(h)，空间 O(1)（迭代实现）。注意前驱或后继可能不存在的边界情况。",
+   "kind": "二叉树",
+   "img": "cs408_code/2026/q.webp"
+  }
+ ]
+}

@@ -1,1 +1,15 @@
-{"knowledge":1460,"knowledgeVisible":1128,"knowledgeBeyond":332,"examples":588,"examplesInVisibleScope":462,"kpWithExampleInScope":520,"chapters":32,"kpWithoutScreenshot":0,"kpWithHand":282,"exWithoutKp":0,"exWithoutKpIds":[],"generatedAt":"2026-12-14","note":"数值由 _scripts/_b197_refresh_integrity.py 依据 library.json 现算；knowledge 为全书口径，knowledgeVisible 为页面可见范围（数学二）。"}
+{
+ "knowledge": 1460,
+ "knowledgeVisible": 1128,
+ "knowledgeBeyond": 332,
+ "examples": 588,
+ "examplesInVisibleScope": 462,
+ "kpWithExampleInScope": 520,
+ "chapters": 32,
+ "kpWithoutScreenshot": 0,
+ "kpWithHand": 282,
+ "exWithoutKp": 0,
+ "exWithoutKpIds": [],
+ "generatedAt": "2026-12-14",
+ "note": "数值由 _scripts/_b197_refresh_integrity.py 依据 library.json 现算；knowledge 为全书口径，knowledgeVisible 为页面可见范围（数学二）。"
+}
